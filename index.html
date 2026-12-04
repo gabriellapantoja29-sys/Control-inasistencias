@@ -32,11 +32,11 @@
       color: var(--text);
       line-height: 1.5;
       padding: 16px;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
 
     .app {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
@@ -45,7 +45,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -104,10 +104,10 @@
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px 15px;
+      padding: 10px 16px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
     }
 
@@ -117,42 +117,8 @@
       border-color: var(--accent-2);
     }
 
-    .subtabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .subtab-btn {
-      background: var(--card-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .subtab-btn.active {
-      background: var(--accent);
-      color: #052e16;
-      border-color: var(--accent);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+    .hidden {
+      display: none;
     }
 
     .card {
@@ -165,16 +131,36 @@
 
     .card h2 {
       font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
       margin-bottom: 12px;
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       margin-bottom: 5px;
     }
@@ -186,12 +172,12 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .days-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 10px;
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -205,6 +191,7 @@
       font-weight: 600;
       color: var(--text);
       margin-bottom: 4px;
+      text-align: center;
     }
 
     .day-box input {
@@ -217,7 +204,7 @@
       border-radius: 10px;
       padding: 10px 16px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -249,6 +236,21 @@
       font-size: 0.8rem;
     }
 
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .subcard-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-top: 18px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
     .table-wrap {
       overflow-x: auto;
     }
@@ -256,11 +258,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
     th, td {
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       white-space: nowrap;
@@ -268,7 +270,7 @@
 
     th {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
@@ -276,7 +278,7 @@
     .pill {
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
     }
 
@@ -295,24 +297,6 @@
       color: #fca5a5;
     }
 
-    .hidden {
-      display: none;
-    }
-
-    .hint {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .subcard-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-top: 18px;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
     .inline-select {
       padding: 6px 8px;
       font-size: 0.82rem;
@@ -324,15 +308,7 @@
       padding: 6px 8px;
       font-size: 0.82rem;
       border-radius: 8px;
-      min-width: 130px;
-    }
-
-    .backup-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 10px;
+      min-width: 135px;
     }
   </style>
 </head>
@@ -341,7 +317,7 @@
     <header>
       <div>
         <h1>Control de Asistencia y Horarios</h1>
-        <p>Registro por categoría · Pase mensual sin datos personales · Cálculo por horas, días y porcentaje mensual</p>
+        <p>Registro · Inasistencias · Porcentajes y resumen mensual de horas</p>
       </div>
       <div class="status-row">
         <span class="badge" id="netBadge">
@@ -354,42 +330,46 @@
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="registro">Registro de Personal</button>
-      <button class="tab-btn" data-tab="pase">Marcar Inasistencias (Mes)</button>
-      <button class="tab-btn" data-tab="calculos">Cálculos e Inasistencias (Horas, Días y %)</button>
+      <button type="button" class="tab-btn active" data-tab="registro">Registro</button>
+      <button type="button" class="tab-btn" data-tab="inasistencias">Inasistencias</button>
+      <button type="button" class="tab-btn" data-tab="porcentaje">Porcentaje</button>
     </div>
 
-    <!-- PESTAÑA 1: REGISTRO DE PERSONAL (DOCENTE, ADMINISTRATIVO, OBRERO) -->
+    <!-- PESTAÑA 1: REGISTRO -->
     <section id="tab-registro">
       <div class="card">
-        <h2>Registro de Personal por Categoría</h2>
-        <div class="subtabs">
-          <button type="button" class="subtab-btn active" data-cat="Docente">Docente</button>
-          <button type="button" class="subtab-btn" data-cat="Administrativo">Administrativo</button>
-          <button type="button" class="subtab-btn" data-cat="Obrero">Obrero</button>
-        </div>
+        <h2>Registro de Personal (Docente, Administrativo y Obrero)</h2>
+        <p class="hint">
+          Registra o edita trabajadores con su categoría, nombre y apellido, cargo, teléfono, correo, fecha de ingreso, fecha de nacimiento y horas por día.
+        </p>
 
-        <h3 class="subcard-title" id="formRegistroTitulo" style="margin-top:6px;">Registrar nuevo Docente</h3>
         <form id="personalForm">
           <input type="hidden" id="editTrabajadorId" />
-          <input type="hidden" id="empCategoria" value="Docente" />
 
           <div class="grid-3">
+            <div class="field">
+              <label for="empCategoria">Categoría</label>
+              <select id="empCategoria" required>
+                <option value="Docente">Docente</option>
+                <option value="Administrativo">Administrativo</option>
+                <option value="Obrero">Obrero</option>
+              </select>
+            </div>
             <div class="field">
               <label for="empNombre">Nombre y Apellido</label>
               <input type="text" id="empNombre" required placeholder="Ej. Ana Gómez" />
             </div>
             <div class="field">
               <label for="empCargo">Cargo</label>
-              <input type="text" id="empCargo" placeholder="Ej. Docente de Aula / Coordinador / Mantenimiento" />
-            </div>
-            <div class="field">
-              <label for="empTelefono">Teléfono</label>
-              <input type="tel" id="empTelefono" placeholder="Ej. 0412-0000000" />
+              <input type="text" id="empCargo" placeholder="Ej. Docente de Aula / Secretaría / Mantenimiento" />
             </div>
           </div>
 
           <div class="grid-3">
+            <div class="field">
+              <label for="empTelefono">Teléfono</label>
+              <input type="tel" id="empTelefono" placeholder="Ej. 0412-0000000" />
+            </div>
             <div class="field">
               <label for="empCorreo">Correo</label>
               <input type="email" id="empCorreo" placeholder="Ej. correo@ejemplo.com" />
@@ -398,6 +378,9 @@
               <label for="empFechaIngreso">Fecha de Ingreso</label>
               <input type="date" id="empFechaIngreso" />
             </div>
+          </div>
+
+          <div class="grid-2">
             <div class="field">
               <label for="empFechaNacimiento">Fecha de Nacimiento</label>
               <input type="date" id="empFechaNacimiento" />
@@ -436,20 +419,35 @@
             </div>
           </div>
 
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary" id="btnGuardarEmp">Guardar en Lista</button>
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="btnGuardarEmp">Guardar Trabajador</button>
             <button type="button" class="btn btn-ghost" id="cancelarEdicionBtn" style="display:none;">Cancelar edición</button>
           </div>
         </form>
-      </div>
 
-      <div class="card">
-        <h2 id="listaRegistroTitulo">Lista de Personal — Docente</h2>
-        <div class="table-wrap">
+        <h3 class="subcard-title">Personal Registrado</h3>
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:0;">
+            <label for="regFiltroCategoria">Filtrar por categoría</label>
+            <select id="regFiltroCategoria">
+              <option value="Todas">Todas (Docente, Administrativo, Obrero)</option>
+              <option value="Docente">Docente</option>
+              <option value="Administrativo">Administrativo</option>
+              <option value="Obrero">Obrero</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="regBuscarNombre">Buscar por nombre o cargo</label>
+            <input type="text" id="regBuscarNombre" placeholder="Escribe un nombre o cargo..." />
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:10px;">
           <table>
             <thead>
               <tr>
                 <th>Nombre y Apellido</th>
+                <th>Categoría</th>
                 <th>Cargo</th>
                 <th>Teléfono</th>
                 <th>Correo</th>
@@ -469,28 +467,22 @@
             <tbody id="listaRegistroBody"></tbody>
           </table>
         </div>
-      </div>
 
-      <div class="card">
-        <h2>Copia de Seguridad de tus Datos (Respaldo Local)</h2>
-        <p class="hint" style="margin-top:0;">
-          Descarga un archivo de respaldo (.json) con todo tu personal e inasistencias registradas, o restaura un respaldo previo en este o en otro dispositivo.
-        </p>
-        <div class="backup-row">
+        <div class="actions-row" style="margin-top:16px;">
           <button type="button" class="btn btn-blue" id="exportBackupBtn">Exportar Copia de Seguridad</button>
           <button type="button" class="btn btn-ghost" id="importBackupBtn">Importar Copia de Seguridad</button>
           <input type="file" id="importBackupInput" accept="application/json,.json" style="display:none;" />
         </div>
-        <p class="hint" id="backupStatusText"></p>
+        <p class="hint" id="backupStatusText" style="margin-top:8px; margin-bottom:0;"></p>
       </div>
     </section>
 
-    <!-- PESTAÑA 2: MISMA LISTA SIN DATOS PERSONALES PARA MARCAR EN EL MES QUÉ DÍA NO VINO -->
-    <section id="tab-pase" class="hidden">
+    <!-- PESTAÑA 2: INASISTENCIAS -->
+    <section id="tab-inasistencias" class="hidden">
       <div class="card">
-        <h2>Marcar en el Mes Qué Día No Vino</h2>
-        <p class="hint" style="margin-top:0; margin-bottom:14px;">
-          Registra únicamente a quienes faltaron en la fecha elegida; el sistema calcula automáticamente a quienes sí vinieron, cuántas horas les tocaba y confirma que cumplieron sus horas.
+        <h2>Marcar Inasistencias del Mes</h2>
+        <p class="hint">
+          Selecciona el mes y la fecha exacta para marcar quiénes faltaron. Al final aparecen dos listas: quienes no vinieron y quienes sí vinieron, mostrando cuántas horas debían trabajar y cuántas trabajaron al mes.
         </p>
 
         <div class="grid-3">
@@ -499,11 +491,11 @@
             <input type="month" id="paseMes" />
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="paseDia">Día exacto del mes que no vino</label>
+            <label for="paseDia">Día exacto del mes</label>
             <input type="date" id="paseDia" />
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="paseCategoriaFiltro">Ver categoría</label>
+            <label for="paseCategoriaFiltro">Filtrar categoría</label>
             <select id="paseCategoriaFiltro">
               <option value="Todas">Todas (Docente, Administrativo, Obrero)</option>
               <option value="Docente">Docente</option>
@@ -529,59 +521,53 @@
             <tbody id="paseListaBody"></tbody>
           </table>
         </div>
-      </div>
 
-      <div class="card">
-        <h2>Días Marcados de Inasistencia en el Mes</h2>
+        <h3 class="subcard-title">Lista Final — Quienes No Vinieron (Horas Debía Trabajar y Trabajadas al Mes)</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Fecha</th>
-                <th>Día</th>
                 <th>Trabajador</th>
-                <th>Categoría</th>
-                <th>Tipo de Falta</th>
-                <th>Horas No Trabajadas</th>
-                <th>Motivo</th>
+                <th>Categoría / Cargo</th>
+                <th>Faltas en el Mes (Días)</th>
+                <th>Última Fecha Marcada</th>
+                <th>Tipo / Motivo</th>
+                <th>Horas que Debía Trabajar (Mes)</th>
+                <th>Horas Trabajadas (Mes)</th>
+                <th>Horas de Falta (Mes)</th>
                 <th>Quitar</th>
               </tr>
             </thead>
-            <tbody id="paseMarcadosBody"></tbody>
+            <tbody id="paseNoVinieronFinalBody"></tbody>
           </table>
         </div>
-      </div>
 
-      <div class="card">
-        <h2>Quienes Sí Vinieron Ese Día (Cálculo Automático de Horas)</h2>
-        <p class="hint" style="margin-top:0; margin-bottom:12px;">
-          Calculado automáticamente para la fecha seleccionada: personal programado ese día que no fue marcado como inasistencia.
-        </p>
+        <h3 class="subcard-title">Lista Final — Quienes Sí Vinieron (Horas Debía Trabajar y Trabajadas al Mes)</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Fecha</th>
-                <th>Día</th>
                 <th>Trabajador</th>
                 <th>Categoría / Cargo</th>
-                <th>Horas que le Tocaban</th>
-                <th>Horas Trabajadas</th>
-                <th>Estado</th>
+                <th>Estado en el Día Elegido</th>
+                <th>Días Trabajados (Mes)</th>
+                <th>Días Falta (Mes)</th>
+                <th>Horas que Debía Trabajar (Mes)</th>
+                <th>Horas Trabajadas (Mes)</th>
               </tr>
             </thead>
-            <tbody id="paseAsistieronBody"></tbody>
+            <tbody id="paseSiVinieronFinalBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 3: CÁLCULO DE INASISTENCIAS POR HORAS, POR DÍAS Y PORCENTAJE DE ASISTENCIA E INASISTENCIAS POR MES -->
-    <section id="tab-calculos" class="hidden">
+    <!-- PESTAÑA 3: PORCENTAJE -->
+    <section id="tab-porcentaje" class="hidden">
       <div class="card">
-        <h2>Cálculos e Inasistencias por Mes (Horas, Días y Porcentajes)</h2>
-        <p class="hint" style="margin-top:0; margin-bottom:14px;">
-          Calcula por cada mes y trabajador: horas trabajadas, horas que debía trabajar, horas de falta, días programados, días trabajados, días de falta (justificada e injustificada), y porcentajes de asistencia e inasistencia por mes y por categoría.
+        <h2>Porcentaje Mensual de Asistencia e Inasistencia</h2>
+        <p class="hint">
+          Consulta los porcentajes mensuales de asistencia e inasistencia por categoría y el detalle mensual por trabajador en horas y días.
         </p>
 
         <div class="grid-3">
@@ -608,7 +594,7 @@
           </div>
         </div>
 
-        <h3 class="subcard-title">Porcentaje Mensual de Asistencia e Inasistencia por Categoría (Docente, Administrativo y Obrero)</h3>
+        <h3 class="subcard-title">Porcentaje Mensual por Categoría (Docente, Administrativo y Obrero)</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -627,7 +613,7 @@
           </table>
         </div>
 
-        <h3 class="subcard-title">Detalle Mensual por Trabajador (Horas, Días, Justificadas e Injustificadas)</h3>
+        <h3 class="subcard-title">Detalle Mensual por Trabajador</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -675,8 +661,6 @@
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
     ];
-
-    let categoriaActivaRegistro = "Docente";
 
     function loadData(key, fallback) {
       try {
@@ -752,14 +736,73 @@
       return fechas;
     }
 
+    function getMonthlyStatsForWorker(emp, mesKey) {
+      const fechasProg = getScheduledDatesInMonth(mesKey, emp.horasPorDia);
+      const horasDebia = fechasProg.reduce((acc, d) => acc + d.horas, 0);
+      const diasProgramados = fechasProg.length;
+
+      const faltasEmpMes = faltasMes.filter(
+        (f) => f.trabajadorId === emp.id && (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey
+      );
+
+      const diasFalta = faltasEmpMes.length;
+      const horasFalta = faltasEmpMes.reduce((acc, f) => {
+        const h = Number(f.horasFalta ?? f.horasProgramadas);
+        if (Number.isFinite(h) && h > 0) return acc + h;
+        const dk = f.dayKey || getDayKeyFromDate(f.fecha);
+        return acc + (Number(emp.horasPorDia?.[dk]) || 0);
+      }, 0);
+
+      const horasTrabajo = Math.max(0, horasDebia - horasFalta);
+      const diasTrabajados = Math.max(0, diasProgramados - diasFalta);
+
+      let justificadas = 0;
+      let injustificadas = 0;
+      faltasEmpMes.forEach((f) => {
+        if (f.tipoFalta === "justificada") justificadas += 1;
+        else injustificadas += 1;
+      });
+
+      const pctAsistencia = horasDebia > 0 ? Math.min(100, (horasTrabajo / horasDebia) * 100) : 0;
+      const pctInasistencia = horasDebia > 0 ? Math.max(0, (horasFalta / horasDebia) * 100) : 0;
+
+      return {
+        horasDebia,
+        horasTrabajo,
+        horasFalta,
+        diasProgramados,
+        diasTrabajados,
+        diasFalta,
+        justificadas,
+        injustificadas,
+        pctAsistencia,
+        pctInasistencia,
+        faltasEmpMes
+      };
+    }
+
     function sumWeeklyHours(horasPorDia) {
       return DIAS_SEMANA.reduce((acc, k) => acc + (Number(horasPorDia?.[k]) || 0), 0);
     }
 
-    // Exportar / Importar copia de seguridad
+    // Pestañas principales: Registro | Inasistencias | Porcentaje
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["registro", "inasistencias", "porcentaje"].forEach((name) => {
+          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tab);
+        });
+        if (tab === "inasistencias") renderInasistencias();
+        if (tab === "porcentaje") renderPorcentaje();
+      });
+    });
+
+    // Copia de seguridad
     document.getElementById("exportBackupBtn").addEventListener("click", () => {
       const backup = {
-        version: "v7",
+        version: "v9",
         exportedAt: new Date().toISOString(),
         personal,
         faltasMes
@@ -806,33 +849,6 @@
       e.target.value = "";
     });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        ["registro", "pase", "calculos"].forEach((name) => {
-          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tab);
-        });
-        if (tab === "pase") renderPaseMes();
-        if (tab === "calculos") renderCalculos();
-      });
-    });
-
-    document.querySelectorAll(".subtab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        categoriaActivaRegistro = btn.dataset.cat;
-        document.getElementById("empCategoria").value = categoriaActivaRegistro;
-        if (!document.getElementById("editTrabajadorId").value) {
-          document.getElementById("formRegistroTitulo").textContent = `Registrar nuevo ${categoriaActivaRegistro}`;
-        }
-        document.getElementById("listaRegistroTitulo").textContent = `Lista de Personal — ${categoriaActivaRegistro}`;
-        renderListaRegistro();
-      });
-    });
-
     function getHorasFormValues() {
       const obj = {};
       DIAS_SEMANA.forEach((d) => {
@@ -851,7 +867,7 @@
     document.getElementById("personalForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const idEdit = document.getElementById("editTrabajadorId").value;
-      const categoria = document.getElementById("empCategoria").value || categoriaActivaRegistro;
+      const categoria = document.getElementById("empCategoria").value || "Docente";
       const nombre = document.getElementById("empNombre").value.trim();
       const cargo = document.getElementById("empCargo").value.trim();
       const telefono = document.getElementById("empTelefono").value.trim();
@@ -890,6 +906,7 @@
 
     function resetPersonalForm() {
       document.getElementById("editTrabajadorId").value = "";
+      document.getElementById("empCategoria").value = "Docente";
       document.getElementById("empNombre").value = "";
       document.getElementById("empCargo").value = "";
       document.getElementById("empTelefono").value = "";
@@ -897,8 +914,7 @@
       document.getElementById("empFechaIngreso").value = "";
       document.getElementById("empFechaNacimiento").value = "";
       setHorasFormValues({ lun: 6, mar: 6, mie: 6, jue: 6, vie: 6, sab: 0, dom: 0 });
-      document.getElementById("formRegistroTitulo").textContent = `Registrar nuevo ${categoriaActivaRegistro}`;
-      document.getElementById("btnGuardarEmp").textContent = "Guardar en Lista";
+      document.getElementById("btnGuardarEmp").textContent = "Guardar Trabajador";
       document.getElementById("cancelarEdicionBtn").style.display = "none";
     }
 
@@ -907,12 +923,8 @@
     window.editarTrabajador = function (id) {
       const emp = personal.find((p) => p.id === id);
       if (!emp) return;
-      categoriaActivaRegistro = CATEGORIAS.includes(emp.categoria) ? emp.categoria : "Docente";
-      document.querySelectorAll(".subtab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.cat === categoriaActivaRegistro);
-      });
-      document.getElementById("empCategoria").value = categoriaActivaRegistro;
       document.getElementById("editTrabajadorId").value = emp.id;
+      document.getElementById("empCategoria").value = CATEGORIAS.includes(emp.categoria) ? emp.categoria : "Docente";
       document.getElementById("empNombre").value = emp.nombre || "";
       document.getElementById("empCargo").value = emp.cargo || "";
       document.getElementById("empTelefono").value = emp.telefono || "";
@@ -920,7 +932,6 @@
       document.getElementById("empFechaIngreso").value = emp.fechaIngreso || "";
       document.getElementById("empFechaNacimiento").value = emp.fechaNacimiento || "";
       setHorasFormValues(emp.horasPorDia);
-      document.getElementById("formRegistroTitulo").textContent = `Editando a ${emp.nombre} (${categoriaActivaRegistro})`;
       document.getElementById("btnGuardarEmp").textContent = "Actualizar Cambios";
       document.getElementById("cancelarEdicionBtn").style.display = "inline-flex";
       document.querySelector('[data-tab="registro"]').click();
@@ -934,12 +945,26 @@
       renderAll();
     };
 
+    document.getElementById("regFiltroCategoria").addEventListener("change", renderListaRegistro);
+    document.getElementById("regBuscarNombre").addEventListener("input", renderListaRegistro);
+
     function renderListaRegistro() {
       const tbody = document.getElementById("listaRegistroBody");
-      const filtrados = personal.filter((p) => (p.categoria || "Docente") === categoriaActivaRegistro);
+      const catFiltro = document.getElementById("regFiltroCategoria").value;
+      const texto = (document.getElementById("regBuscarNombre").value || "").trim().toLowerCase();
+
+      const filtrados = personal.filter((p) => {
+        const cat = p.categoria || "Docente";
+        const catOk = catFiltro === "Todas" || cat === catFiltro;
+        const txtOk = !texto ||
+          (p.nombre || "").toLowerCase().includes(texto) ||
+          (p.cargo || "").toLowerCase().includes(texto) ||
+          cat.toLowerCase().includes(texto);
+        return catOk && txtOk;
+      });
 
       if (!filtrados.length) {
-        tbody.innerHTML = `<tr><td colspan="15" style="color:var(--muted);">No hay personal registrado en ${categoriaActivaRegistro}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="16" style="color:var(--muted);">No hay personal registrado que coincida con el filtro.</td></tr>`;
         return;
       }
 
@@ -949,6 +974,7 @@
         return `
           <tr>
             <td><strong>${p.nombre}</strong></td>
+            <td><span class="pill pill-ok">${p.categoria || "Docente"}</span></td>
             <td>${p.cargo || "-"}</td>
             <td>${p.telefono || "-"}</td>
             <td>${p.correo || "-"}</td>
@@ -982,16 +1008,18 @@
 
     document.getElementById("paseMes").addEventListener("change", () => {
       syncPaseDiaConMes();
-      renderPaseMes();
+      renderInasistencias();
+      renderPorcentaje();
     });
     document.getElementById("paseDia").addEventListener("change", () => {
       const diaVal = document.getElementById("paseDia").value;
       if (diaVal && diaVal.length >= 7) {
         document.getElementById("paseMes").value = diaVal.slice(0, 7);
       }
-      renderPaseMes();
+      renderInasistencias();
+      renderPorcentaje();
     });
-    document.getElementById("paseCategoriaFiltro").addEventListener("change", renderPaseMes);
+    document.getElementById("paseCategoriaFiltro").addEventListener("change", renderInasistencias);
 
     window.marcarNoVinoFila = function (empId) {
       const emp = personal.find((p) => p.id === empId);
@@ -999,7 +1027,7 @@
 
       const fecha = document.getElementById("paseDia").value;
       if (!fecha) {
-        alert("Selecciona primero el día del mes que no vino.");
+        alert("Selecciona primero el día del mes.");
         return;
       }
 
@@ -1033,25 +1061,27 @@
 
       saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
       enqueueSync({ type: "falta_mes", ...registro });
-      renderPaseMes();
-      renderCalculos();
-    };
-
-    window.quitarMarcaFalta = function (id) {
-      faltasMes = faltasMes.filter((f) => f.id !== id);
-      saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
-      renderPaseMes();
-      renderCalculos();
+      renderInasistencias();
+      renderPorcentaje();
     };
 
     window.quitarFaltaPorFecha = function (empId, fecha) {
       faltasMes = faltasMes.filter((f) => !(f.trabajadorId === empId && f.fecha === fecha));
       saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
-      renderPaseMes();
-      renderCalculos();
+      renderInasistencias();
+      renderPorcentaje();
     };
 
-    function renderPaseMes() {
+    window.quitarTodasFaltasMesTrabajador = function (empId, mesKey) {
+      faltasMes = faltasMes.filter(
+        (f) => !(f.trabajadorId === empId && (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey)
+      );
+      saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
+      renderInasistencias();
+      renderPorcentaje();
+    };
+
+    function renderInasistencias() {
       const mesKey = document.getElementById("paseMes").value || "2026-12";
       const fechaSel = document.getElementById("paseDia").value || `${mesKey}-01`;
       const dayKeySel = getDayKeyFromDate(fechaSel);
@@ -1061,7 +1091,7 @@
       const lista = personal.filter((p) => catFiltro === "Todas" || (p.categoria || "Docente") === catFiltro);
 
       if (!lista.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay trabajadores en esta categoría. Regístralos primero en la pestaña "Registro de Personal".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay trabajadores en esta categoría. Regístralos primero en la pestaña "Registro".</td></tr>`;
       } else {
         tbody.innerHTML = lista.map((p) => {
           const hDia = Number(p.horasPorDia?.[dayKeySel]) || 0;
@@ -1096,64 +1126,73 @@
         }).join("");
       }
 
-      const tbodyMarcados = document.getElementById("paseMarcadosBody");
-      const marcadosMes = faltasMes.filter((f) => {
-        const mOk = (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey;
-        const cOk = catFiltro === "Todas" || (f.categoria || "Docente") === catFiltro;
-        return mOk && cOk;
-      });
+      // Lista final 1: Quienes NO vinieron en el mes
+      const tbodyNoVinieron = document.getElementById("paseNoVinieronFinalBody");
+      const noVinieronMes = lista
+        .map((emp) => {
+          const stats = getMonthlyStatsForWorker(emp, mesKey);
+          if (stats.diasFalta <= 0) return null;
+          const ordenadas = [...stats.faltasEmpMes].sort((a, b) => b.fecha.localeCompare(a.fecha));
+          const ultima = ordenadas[0];
+          const detalleFalta = ultima
+            ? `${ultima.tipoFalta === "justificada" ? "Justificada" : "Injustificada"}${ultima.motivo ? ` · ${ultima.motivo}` : ""}`
+            : "-";
+          return { emp, stats, ultimaFecha: ultima?.fecha || "-", detalleFalta };
+        })
+        .filter(Boolean);
 
-      if (!marcadosMes.length) {
-        tbodyMarcados.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">No hay días marcados como inasistencia en ${formatMonthLabel(mesKey)}.</td></tr>`;
+      if (!noVinieronMes.length) {
+        tbodyNoVinieron.innerHTML = `<tr><td colspan="9" style="color:var(--muted);">No hay inasistencias registradas en ${formatMonthLabel(mesKey)} para esta categoría.</td></tr>`;
       } else {
-        tbodyMarcados.innerHTML = marcadosMes.map((f) => {
-          const badgeTipo = f.tipoFalta === "justificada"
-            ? `<span class="pill pill-warn">Justificada</span>`
-            : `<span class="pill pill-bad">Injustificada</span>`;
-
-          return `
-            <tr>
-              <td>${f.fecha}</td>
-              <td>${NOMBRES_DIAS[f.dayKey || getDayKeyFromDate(f.fecha)] || "-"}</td>
-              <td><strong>${f.trabajadorNombre}</strong></td>
-              <td>${f.categoria || "Docente"}</td>
-              <td>${badgeTipo}</td>
-              <td>${Number(f.horasFalta || f.horasProgramadas || 0).toFixed(1)}h</td>
-              <td>${f.motivo || "-"}</td>
-              <td><button type="button" class="btn btn-danger" onclick="quitarMarcaFalta('${f.id}')">Quitar</button></td>
-            </tr>
-          `;
-        }).join("");
+        tbodyNoVinieron.innerHTML = noVinieronMes.map(({ emp, stats, ultimaFecha, detalleFalta }) => `
+          <tr>
+            <td><strong>${emp.nombre}</strong></td>
+            <td>${emp.categoria || "Docente"}${emp.cargo ? ` · ${emp.cargo}` : ""}</td>
+            <td><span class="pill pill-bad">${stats.diasFalta}</span></td>
+            <td>${ultimaFecha}</td>
+            <td>${detalleFalta}</td>
+            <td><strong>${stats.horasDebia.toFixed(1)}h</strong></td>
+            <td style="color:var(--accent);"><strong>${stats.horasTrabajo.toFixed(1)}h</strong></td>
+            <td style="color:var(--warn);"><strong>${stats.horasFalta.toFixed(1)}h</strong></td>
+            <td>
+              <button type="button" class="btn btn-danger" onclick="quitarTodasFaltasMesTrabajador('${emp.id}', '${mesKey}')">Quitar faltas mes</button>
+            </td>
+          </tr>
+        `).join("");
       }
 
-      const tbodyAsistieron = document.getElementById("paseAsistieronBody");
-      const asistieronHoy = lista.filter((p) => {
-        const hDia = Number(p.horasPorDia?.[dayKeySel]) || 0;
-        const falto = faltasMes.some((f) => f.trabajadorId === p.id && f.fecha === fechaSel);
-        return hDia > 0 && !falto;
-      });
-
-      if (!asistieronHoy.length) {
-        tbodyAsistieron.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay personal programado con asistencia calculada para ${fechaSel} (${NOMBRES_DIAS[dayKeySel]}) en esta categoría.</td></tr>`;
+      // Lista final 2: Quienes SÍ vinieron (horas que debían trabajar y trabajadas al mes)
+      const tbodySiVinieron = document.getElementById("paseSiVinieronFinalBody");
+      if (!lista.length) {
+        tbodySiVinieron.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay trabajadores registrados para mostrar en ${formatMonthLabel(mesKey)}.</td></tr>`;
       } else {
-        tbodyAsistieron.innerHTML = asistieronHoy.map((p) => {
-          const hDia = Number(p.horasPorDia?.[dayKeySel]) || 0;
+        tbodySiVinieron.innerHTML = lista.map((emp) => {
+          const stats = getMonthlyStatsForWorker(emp, mesKey);
+          const hDia = Number(emp.horasPorDia?.[dayKeySel]) || 0;
+          const faltoHoy = faltasMes.some((f) => f.trabajadorId === emp.id && f.fecha === fechaSel);
+          let estadoDia = `<span class="pill pill-ok">Asistió (${hDia.toFixed(1)}h)</span>`;
+          if (faltoHoy) {
+            estadoDia = `<span class="pill pill-bad">No vino el ${fechaSel}</span>`;
+          } else if (hDia <= 0) {
+            estadoDia = `<span class="pill pill-warn">Sin turno ese día</span>`;
+          }
+
           return `
             <tr>
-              <td>${fechaSel}</td>
-              <td>${NOMBRES_DIAS[dayKeySel]}</td>
-              <td><strong>${p.nombre}</strong></td>
-              <td>${p.categoria || "Docente"}${p.cargo ? ` · ${p.cargo}` : ""}</td>
-              <td>${hDia.toFixed(1)}h</td>
-              <td style="color:var(--accent);"><strong>${hDia.toFixed(1)}h</strong></td>
-              <td><span class="pill pill-ok">Asistió · Horas cumplidas</span></td>
+              <td><strong>${emp.nombre}</strong></td>
+              <td>${emp.categoria || "Docente"}${emp.cargo ? ` · ${emp.cargo}` : ""}</td>
+              <td>${estadoDia}</td>
+              <td>${stats.diasTrabajados}</td>
+              <td>${stats.diasFalta}</td>
+              <td><strong>${stats.horasDebia.toFixed(1)}h</strong></td>
+              <td style="color:var(--accent);"><strong>${stats.horasTrabajo.toFixed(1)}h</strong></td>
             </tr>
           `;
         }).join("");
       }
     }
 
-    function actualizarFiltrosCalculos() {
+    function actualizarFiltrosPorcentaje() {
       const mesSel = document.getElementById("calcFiltroMes");
       const catSel = document.getElementById("calcFiltroCategoria");
       const empSel = document.getElementById("calcFiltroTrabajador");
@@ -1182,8 +1221,8 @@
       empSel.value = personal.some((p) => p.id === empPrev) ? empPrev : "todos";
     }
 
-    function renderCalculos() {
-      actualizarFiltrosCalculos();
+    function renderPorcentaje() {
+      actualizarFiltrosPorcentaje();
       const mesFiltro = document.getElementById("calcFiltroMes").value;
       const catFiltro = document.getElementById("calcFiltroCategoria").value;
       const empFiltro = document.getElementById("calcFiltroTrabajador").value;
@@ -1192,8 +1231,8 @@
       const tbodyEmp = document.getElementById("calcTrabajadorBody");
 
       if (!personal.length) {
-        tbodyCat.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">Registra personal para ver los cálculos mensuales.</td></tr>`;
-        tbodyEmp.innerHTML = `<tr><td colspan="12" style="color:var(--muted);">Registra personal para ver los cálculos mensuales.</td></tr>`;
+        tbodyCat.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">Registra personal para ver los porcentajes mensuales.</td></tr>`;
+        tbodyEmp.innerHTML = `<tr><td colspan="12" style="color:var(--muted);">Registra personal para ver los porcentajes mensuales.</td></tr>`;
         return;
       }
 
@@ -1219,48 +1258,21 @@
       listaMeses.forEach((mesKey) => {
         listaEmp.forEach((emp) => {
           const cat = emp.categoria || "Docente";
-          const fechasProg = getScheduledDatesInMonth(mesKey, emp.horasPorDia);
-          const horasDebia = fechasProg.reduce((acc, d) => acc + d.horas, 0);
-          const diasProgramados = fechasProg.length;
-
-          const faltasEmpMes = faltasMes.filter(
-            (f) => f.trabajadorId === emp.id && (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey
-          );
-
-          const diasFalta = faltasEmpMes.length;
-          const horasFalta = faltasEmpMes.reduce((acc, f) => {
-            const h = Number(f.horasFalta ?? f.horasProgramadas);
-            if (Number.isFinite(h) && h > 0) return acc + h;
-            const dk = f.dayKey || getDayKeyFromDate(f.fecha);
-            return acc + (Number(emp.horasPorDia?.[dk]) || 0);
-          }, 0);
-
-          const horasTrabajo = Math.max(0, horasDebia - horasFalta);
-          const diasTrabajados = Math.max(0, diasProgramados - diasFalta);
-
-          let justificadas = 0;
-          let injustificadas = 0;
-          faltasEmpMes.forEach((f) => {
-            if (f.tipoFalta === "justificada") justificadas += 1;
-            else injustificadas += 1;
-          });
-
-          const pctAsistencia = horasDebia > 0 ? Math.min(100, (horasTrabajo / horasDebia) * 100) : 0;
-          const pctInasistencia = horasDebia > 0 ? Math.max(0, (horasFalta / horasDebia) * 100) : 0;
+          const stats = getMonthlyStatsForWorker(emp, mesKey);
 
           filasEmp.push({
             mesKey,
             trabajadorNombre: emp.nombre,
             categoria: cat,
-            horasTrabajo,
-            horasDebia,
-            horasFalta,
-            diasTrabajados,
-            diasFalta,
-            justificadas,
-            injustificadas,
-            pctAsistencia,
-            pctInasistencia
+            horasTrabajo: stats.horasTrabajo,
+            horasDebia: stats.horasDebia,
+            horasFalta: stats.horasFalta,
+            diasTrabajados: stats.diasTrabajados,
+            diasFalta: stats.diasFalta,
+            justificadas: stats.justificadas,
+            injustificadas: stats.injustificadas,
+            pctAsistencia: stats.pctAsistencia,
+            pctInasistencia: stats.pctInasistencia
           });
 
           const keyCat = `${mesKey}__${cat}`;
@@ -1275,10 +1287,10 @@
             });
           }
           const gCat = gruposCat.get(keyCat);
-          gCat.horasTrabajo += horasTrabajo;
-          gCat.horasDebia += horasDebia;
-          gCat.horasFalta += horasFalta;
-          gCat.diasFalta += diasFalta;
+          gCat.horasTrabajo += stats.horasTrabajo;
+          gCat.horasDebia += stats.horasDebia;
+          gCat.horasFalta += stats.horasFalta;
+          gCat.diasFalta += stats.diasFalta;
         });
       });
 
@@ -1334,14 +1346,14 @@
       }).join("");
     }
 
-    document.getElementById("calcFiltroMes").addEventListener("change", renderCalculos);
-    document.getElementById("calcFiltroCategoria").addEventListener("change", renderCalculos);
-    document.getElementById("calcFiltroTrabajador").addEventListener("change", renderCalculos);
+    document.getElementById("calcFiltroMes").addEventListener("change", renderPorcentaje);
+    document.getElementById("calcFiltroCategoria").addEventListener("change", renderPorcentaje);
+    document.getElementById("calcFiltroTrabajador").addEventListener("change", renderPorcentaje);
 
     function renderAll() {
       renderListaRegistro();
-      renderPaseMes();
-      renderCalculos();
+      renderInasistencias();
+      renderPorcentaje();
       updateSyncBadge();
     }
 
