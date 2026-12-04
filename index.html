@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Control de Asistencia y Horarios</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+
+    .badge.online {
+      color: #86efac;
+      border-color: #166534;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .badge.offline {
+      color: #fca5a5;
+      border-color: #991b1b;
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    .badge.pending {
+      color: #fcd34d;
+      border-color: #92400e;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 16px auto;
+      padding: 0 14px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    input, select, button, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 0.78rem;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat .k {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat .v {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: var(--card);
+      z-index: 2;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      background: var(--card-2);
+    }
+
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-cell select {
+      padding: 4px;
+      font-size: 0.78rem;
+      width: 74px;
+    }
+
+    .day-cell input {
+      padding: 3px 5px;
+      font-size: 0.75rem;
+      width: 68px;
+      text-align: center;
+    }
+
+    .faltas-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .faltas-0 {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+    }
+
+    .faltas-warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .faltas-high {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    details.config-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    details.config-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    textarea.firebase-json {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 8px;
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>📋 Control de Asistencia</h1>
+    </div>
+    <div class="status-row">
+      <span id="netBadge" class="badge online">En línea</span>
+      <span id="syncBadge" class="badge">Sincronizado</span>
+      <button id="installBtn" class="btn-success btn-sm" style="display:none;">Instalar app</button>
+      <button id="syncNowBtn" class="btn-primary btn-sm">Sincronizar ahora</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Resumen rápido -->
+    <section class="card">
+      <h2>Resumen de la semana</h2>
+      <div class="summary-grid">
+        <div class="stat">
+          <div class="k">Personal activo</div>
+          <div class="v" id="statStaffCount">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Horas base programadas</div>
+          <div class="v" id="statBaseHours">0.0h</div>
+        </div>
+        <div class="stat">
+          <div class="k">Horas trabajadas</div>
+          <div class="v" id="statWorkedHours">0.0h</div>
+        </div>
+        <div class="stat">
+          <div class="k">Horas faltantes / adeudadas</div>
+          <div class="v" id="statOwedHours">0.0h</div>
+        </div>
+        <div class="stat">
+          <div class="k">Total faltas (días)</div>
+          <div class="v" id="statAbsences">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agregar trabajador y filtros -->
+    <section class="card">
+      <h2>Agregar trabajador y filtrar</h2>
+      <div class="grid-controls">
+        <label>
+          Nombre y apellido
+          <input id="empName" type="text" placeholder="Ej. María Pérez" />
+        </label>
+        <label>
+          Rol / Cargo
+          <select id="empRole">
+            <option value="Docente">Docente</option>
+            <option value="Administrativo">Administrativo</option>
+            <option value="Obrero">Obrero</option>
+          </select>
+        </label>
+        <label>
+          Horas base semanales
+          <input id="empWeeklyHours" type="number" step="0.5" min="1" max="80" value="30" />
+        </label>
+        <label>
+          Horas por turno diario
+          <input id="empShiftHours" type="number" step="0.5" min="1" max="16" value="6" />
+        </label>
+        <div>
+          <button id="addEmpBtn" class="btn-success" style="width:100%;">+ Agregar</button>
+        </div>
+      </div>
+
+      <div class="grid-controls" style="margin-top: 12px;">
+        <label>
+          Filtrar por rol
+          <select id="filterRole">
+            <option value="ALL">Todos los roles</option>
+            <option value="Docente">Docente</option>
+            <option value="Administrativo">Administrativo</option>
+            <option value="Obrero">Obrero</option>
+          </select>
+        </label>
+        <label>
+          Buscar por nombre
+          <input id="filterSearch" type="text" placeholder="Escribe un nombre..." />
+        </label>
+        <label>
+          Semana de referencia
+          <input id="weekStartInput" type="date" />
+        </label>
+      </div>
+
+      <div class="actions-bar">
+        <button id="exportJsonBtn" class="btn-sm">Exportar JSON</button>
+        <button id="importJsonTriggerBtn" class="btn-sm">Importar JSON</button>
+        <input id="importJsonFile" type="file" accept="application/json" style="display:none;" />
+        <button id="exportCsvBtn" class="btn-sm">Exportar CSV (Excel)</button>
+        <button id="resetWeekBtn" class="btn-danger btn-sm">Limpiar asistencias de la semana</button>
+      </div>
+    </section>
+
+    <!-- Grilla semanal de asistencia y horas -->
+    <section class="card">
+      <h2>Registro semanal, faltas y cálculo de horas</h2>
+      <p class="hint">
+        Selecciona el estado de cada día: <strong>A</strong> = Asistió (suma horas del turno), <strong>F</strong> = Falta (0h y suma falta), <strong>J</strong> = Justificada, <strong>D</strong> = Descanso/No laborable. También puedes ajustar las horas del día si hubo entrada tarde o salida anticipada.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Trabajador / Rol</th>
+              <th>Lun</th>
+              <th>Mar</th>
+              <th>Mié</th>
+              <th>Jue</th>
+              <th>Vie</th>
+              <th>Base</th>
+              <th>Trabajadas</th>
+              <th>Faltas</th>
+              <th>Por cumplir</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Configuración Firebase para sincronización automática -->
+    <section class="card">
+      <details class="config-box" id="firebaseDetails">
+        <summary>☁️ Sincronización automática con Firebase (Teléfono ↔ PC)</summary>
+        <p class="hint">
+          Pega aquí el objeto <code>firebaseConfig</code> de tu proyecto en Firebase Console y guarda. Si estás sin conexión, los cambios quedan guardados localmente y se suben solos al volver el internet.
+        </p>
+        <textarea id="firebaseConfigInput" class="firebase-json" placeholder='{
+  "apiKey": "TU_API_KEY",
+  "authDomain": "TU_PROYECTO.firebaseapp.com",
+  "projectId": "TU_PROYECTO",
+  "storageBucket": "TU_PROYECTO.firebasestorage.app",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}'></textarea>
+        <div class="actions-bar">
+          <button id="saveFirebaseBtn" class="btn-primary btn-sm">Guardar conexión Firebase</button>
+          <button id="clearFirebaseBtn" class="btn-danger btn-sm">Usar solo modo local</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script type="module">
+    // --- 1. Registro de PWA (Manifest + Service Worker en memoria) ---
+    const manifestData = {
+      name: "Control de Asistencia",
+      short_name: "Asistencia",
+      start_url: "./",
+      scope: "./",
+      display: "standalone",
+      background_color: "#0f172a",
+      theme_color: "#0f172a",
+      icons: [
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%232563eb'/%3E%3Ctext x='64' y='82' font-size='64' text-anchor='middle' fill='white'%3E%E2%9C%93%3C/text%3E%3C/svg%3E",
+          sizes: "128x128",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    if ("serviceWorker" in navigator) {
+      const swCode = `
+        const CACHE_NAME = "asistencia-pwa-v1";
+        self.addEventListener("install", (event) => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.addAll(["./"]))
+          );
+          self.skipWaiting();
+        });
+        self.addEventListener("activate", (event) => {
+          event.waitUntil(
+            caches.keys().then((keys) =>
+              Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+            )
+          );
+          self.clients.claim();
+        });
+        self.addEventListener("fetch", (event) => {
+          if (event.request.method !== "GET") return;
+          event.respondWith(
+            caches.match(event.request).then((cached) => {
+              return cached || fetch(event.request).then((res) => {
+                const copy = res.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                return res;
+              }).catch(() => cached);
+            })
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-block";
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    // --- 2. Estado y almacenamiento local aislado ---
+    const STORAGE_KEY = "control_inasistencias_data_v1";
+    const PENDING_KEY = "control_inasistencias_pending_v1";
+    const FB_CONFIG_KEY = "control_inasistencias_fb_config_v1";
+    const DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+
+    function getMondayISO(date = new Date()) {
+      const d = new Date(date);
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      d.setDate(diff);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function defaultDayEntry(shiftHours) {
+      return { status: "A", hours: Number(shiftHours) || 6 };
+    }
+
+    function normalizeStaff(list = []) {
+      return list.map((emp) => {
+        const shift = Number(emp.shiftHours) || 6;
+        const days = {};
+        DAYS.forEach((day) => {
+          const item = emp.days?.[day];
+          if (item && typeof item === "object") {
+            days[day] = {
+              status: item.status || "A",
+              hours: item.hours !== undefined ? Number(item.hours) : shift
+            };
+          } else {
+            days[day] = defaultDayEntry(shift);
+          }
+        });
+        return {
+          id: emp.id || crypto.randomUUID(),
+          name: emp.name || "Sin nombre",
+          role: emp.role || "Docente",
+          weeklyHours: Number(emp.weeklyHours) || 30,
+          shiftHours: shift,
+          updatedAt: Number(emp.updatedAt) || Date.now(),
+          days
+        };
+      });
+    }
+
+    let state = {
+      weekStart: getMondayISO(),
+      updatedAt: Date.now(),
+      staff: normalizeStaff([])
+    };
+
+    let hasPendingSync = false;
+    let firestoreDb = null;
+    let docRef = null;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            weekStart: parsed.weekStart || getMondayISO(),
+            updatedAt: Number(parsed.updatedAt) || Date.now(),
+            staff: normalizeStaff(parsed.staff || [])
+          };
+        }
+        hasPendingSync = localStorage.getItem(PENDING_KEY) === "1";
+      } catch (err) {
+        console.error("Error cargando datos locales:", err);
+      }
+    }
+
+    function saveLocal(markPending = true) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (markPending) {
+        hasPendingSync = true;
+        localStorage.setItem(PENDING_KEY, "1");
+      }
+      updateStatusBadges();
+    }
+
+    // --- 3. Cálculos automáticos de horas y faltas ---
+    function computeEmployeeMetrics(emp) {
+      let worked = 0;
+      let absences = 0;
+
+      DAYS.forEach((day) => {
+        const entry = emp.days[day] || defaultDayEntry(emp.shiftHours);
+        if (entry.status === "A" || entry.status === "J") {
+          worked += Number(entry.hours) || 0;
+        }
+        if (entry.status === "F") {
+          absences += 1;
+        }
+      });
+
+      const base = Number(emp.weeklyHours) || 0;
+      const owed = Math.max(0, Number((base - worked).toFixed(2)));
+      return {
+        base,
+        worked: Number(worked.toFixed(2)),
+        absences,
+        owed
+      };
+    }
+
+    // --- 4. Renderizado de UI ---
+    const netBadge = document.getElementById("netBadge");
+    const syncBadge = document.getElementById("syncBadge");
+    const attendanceBody = document.getElementById("attendanceBody");
+    const weekStartInput = document.getElementById("weekStartInput");
+    const filterRole = document.getElementById("filterRole");
+    const filterSearch = document.getElementById("filterSearch");
+
+    function updateStatusBadges() {
+      const online = navigator.onLine;
+      netBadge.textContent = online ? "En línea" : "Sin internet (Offline)";
+      netBadge.className = `badge ${online ? "online" : "offline"}`;
+
+      if (hasPendingSync) {
+        syncBadge.textContent = "Pendiente de sincronizar";
+        syncBadge.className = "badge pending";
+      } else {
+        syncBadge.textContent = docRef ? "Sincronizado en nube" : "Guardado local";
+        syncBadge.className = "badge";
+      }
+    }
+
+    function render() {
+      weekStartInput.value = state.weekStart;
+      const roleVal = filterRole.value;
+      const searchVal = filterSearch.value.trim().toLowerCase();
+
+      const filtered = state.staff.filter((emp) => {
+        const matchRole = roleVal === "ALL" || emp.role === roleVal;
+        const matchName = !searchVal || emp.name.toLowerCase().includes(searchVal);
+        return matchRole && matchName;
+      });
+
+      let totalBase = 0;
+      let totalWorked = 0;
+      let totalOwed = 0;
+      let totalAbsences = 0;
+
+      filtered.forEach((emp) => {
+        const m = computeEmployeeMetrics(emp);
+        totalBase += m.base;
+        totalWorked += m.worked;
+        totalOwed += m.owed;
+        totalAbsences += m.absences;
+      });
+
+      document.getElementById("statStaffCount").textContent = filtered.length;
+      document.getElementById("statBaseHours").textContent = `${totalBase.toFixed(1)}h`;
+      document.getElementById("statWorkedHours").textContent = `${totalWorked.toFixed(1)}h`;
+      document.getElementById("statOwedHours").textContent = `${totalOwed.toFixed(1)}h`;
+      document.getElementById("statAbsences").textContent = totalAbsences;
+
+      attendanceBody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        attendanceBody.innerHTML = `
+          <tr>
+            <td colspan="11" style="padding:18px; color:#94a3b8;">
+              No hay registros que coincidan con el filtro. Agrega personal arriba para comenzar.
+            </td>
+          </tr>
+        `;
+        updateStatusBadges();
+        return;
+      }
+
+      filtered.forEach((emp) => {
+        const m = computeEmp
