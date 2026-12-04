@@ -231,6 +231,12 @@
       border: 1px solid var(--border);
     }
 
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
     .btn-danger {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
@@ -244,6 +250,38 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
+    }
+
+    .matrix-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .matrix-mode-pill {
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .mode-locked {
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .mode-editing {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.55);
     }
 
     .subcard-title {
@@ -325,7 +363,7 @@
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
-      margin: 12px 0;
+      margin: 10px 0 12px;
       padding: 10px 12px;
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -412,16 +450,18 @@
       font-weight: 800;
       font-size: 0.8rem;
       user-select: none;
-      transition: transform 0.06s ease;
     }
 
     .cell-work {
       background: #34d399;
       color: #064e3b;
+    }
+
+    .cell-work.editable {
       cursor: pointer;
     }
 
-    .cell-work:hover {
+    .cell-work.editable:hover {
       background: #10b981;
     }
 
@@ -434,10 +474,13 @@
     .cell-absent {
       background: #f87171;
       color: #450a0a;
+    }
+
+    .cell-absent.editable {
       cursor: pointer;
     }
 
-    .cell-absent:hover {
+    .cell-absent.editable:hover {
       background: #ef4444;
       color: #fff;
     }
@@ -458,6 +501,15 @@
       background: #162235;
       font-weight: 700;
       padding: 5px 7px !important;
+    }
+
+    .faltas-desglose {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      line-height: 1.1;
     }
   </style>
 </head>
@@ -637,12 +689,12 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 3: INASISTENCIAS (MATRIZ MENSUAL + JUSTIFICACIÓN + LISTAS DEL DÍA) -->
+    <!-- PESTAÑA 3: INASISTENCIAS -->
     <section id="tab-inasistencias" class="hidden">
       <div class="card">
         <h2>Control Mensual de Inasistencias</h2>
         <p class="hint">
-          Toca cualquier cuadro verde del calendario mensual para marcar o quitar una falta (<strong>F</strong>). Los cuadros celestes son los días libres de cada trabajador. Abajo puedes especificar si cada falta fue <strong>Justificada</strong> o <strong>Injustificada</strong> y ver las listas del día seleccionado.
+          Por seguridad, el cuadro mensual está bloqueado para lectura. Toca <strong>Editar inasistencias</strong> para marcar o quitar <strong>F</strong> y luego <strong>Guardar</strong> para fijar los cambios.
         </p>
 
         <div class="grid-3">
@@ -665,6 +717,16 @@
           </div>
         </div>
 
+        <div class="matrix-toolbar">
+          <div class="actions-row">
+            <button type="button" class="btn btn-warn" id="btnEditarMatriz">Editar inasistencias</button>
+            <button type="button" class="btn btn-primary" id="btnGuardarMatriz" style="display:none;">Guardar</button>
+            <button type="button" class="btn btn-ghost" id="btnCancelarMatriz" style="display:none;">Cancelar</button>
+            <span class="matrix-mode-pill mode-locked" id="estadoEdicionMatriz">Modo lectura (protegido)</span>
+          </div>
+          <span class="hint" id="avisoEdicionMatriz" style="margin:0;"></span>
+        </div>
+
         <div class="legend-bar">
           <span class="legend-item"><span class="swatch swatch-work"></span> Día laborable (Asistió)</span>
           <span class="legend-item"><span class="swatch swatch-free"></span> Día libre del trabajador</span>
@@ -676,12 +738,29 @@
           <table class="matrix-table" id="matrizMensualTable"></table>
         </div>
 
-        <h3 class="subcard-title">Detalle de Inasistencias del Mes (Especificar Justificada o Injustificada)</h3>
+        <h3 class="subcard-title">Justificadas e Injustificadas del Mes (Elige el día para filtrar)</h3>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="filtroDiaJustificacion">Filtrar por día del mes</label>
+            <select id="filtroDiaJustificacion">
+              <option value="todos">Todos los días del mes</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="filtroTipoJustificacion">Filtrar por tipo</label>
+            <select id="filtroTipoJustificacion">
+              <option value="todos">Justificadas e Injustificadas</option>
+              <option value="justificada">Solo Justificadas</option>
+              <option value="injustificada">Solo Injustificadas</option>
+            </select>
+          </div>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Fecha</th>
+                <th>Día / Fecha</th>
                 <th>Trabajador</th>
                 <th>Categoría</th>
                 <th>Horas</th>
@@ -848,6 +927,10 @@
     let personal = loadData(STORAGE_KEYS.PERSONAL, []);
     let faltasMes = loadData(STORAGE_KEYS.FALTAS_MES, []);
 
+    // Control de edición de la matriz mensual
+    let editandoMatriz = false;
+    let borradorFaltasMatriz = null;
+
     function enqueueSync(item) {
       const queue = loadData(STORAGE_KEYS.SYNC_QUEUE, []);
       queue.push({ ...item, queuedAt: new Date().toISOString() });
@@ -909,12 +992,12 @@
         .filter((d) => d.horas > 0);
     }
 
-    function getMonthlyStatsForWorker(emp, mesKey) {
+    function getMonthlyStatsForWorker(emp, mesKey, fuenteFaltas = faltasMes) {
       const fechasProg = getScheduledDatesInMonth(mesKey, emp.horasPorDia);
       const horasDebia = fechasProg.reduce((acc, d) => acc + d.horas, 0);
       const diasProgramados = fechasProg.length;
 
-      const faltasEmpMes = faltasMes.filter(
+      const faltasEmpMes = fuenteFaltas.filter(
         (f) => f.trabajadorId === emp.id && (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey
       );
 
@@ -976,7 +1059,7 @@
     // Copia de seguridad
     document.getElementById("exportBackupBtn").addEventListener("click", () => {
       const backup = {
-        version: "v11",
+        version: "v12",
         exportedAt: new Date().toISOString(),
         personal,
         faltasMes
@@ -1011,6 +1094,8 @@
           }
           personal = parsed.personal;
           faltasMes = parsed.faltasMes;
+          editandoMatriz = false;
+          borradorFaltasMatriz = null;
           saveData(STORAGE_KEYS.PERSONAL, personal);
           saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
           renderAll();
@@ -1129,6 +1214,9 @@
     window.eliminarTrabajador = function (id) {
       personal = personal.filter((p) => p.id !== id);
       faltasMes = faltasMes.filter((f) => f.trabajadorId !== id);
+      if (borradorFaltasMatriz) {
+        borradorFaltasMatriz = borradorFaltasMatriz.filter((f) => f.trabajadorId !== id);
+      }
       saveData(STORAGE_KEYS.PERSONAL, personal);
       saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
       renderAll();
@@ -1193,6 +1281,7 @@
       if (!diaInput.value || !diaInput.value.startsWith(mesVal)) {
         diaInput.value = `${mesVal}-01`;
       }
+      document.getElementById("filtroDiaJustificacion").value = "todos";
     }
 
     document.getElementById("paseMes").addEventListener("change", () => {
@@ -1203,12 +1292,73 @@
     document.getElementById("paseDia").addEventListener("change", () => {
       const diaVal = document.getElementById("paseDia").value;
       if (diaVal && diaVal.length >= 7) {
-        document.getElementById("paseMes").value = diaVal.slice(0, 7);
+        const nuevoMes = diaVal.slice(0, 7);
+        const mesPrev = document.getElementById("paseMes").value;
+        document.getElementById("paseMes").value = nuevoMes;
+        if (nuevoMes !== mesPrev) {
+          document.getElementById("filtroDiaJustificacion").value = "todos";
+        }
       }
       renderInasistencias();
       renderPorcentaje();
     });
     document.getElementById("paseCategoriaFiltro").addEventListener("change", renderInasistencias);
+    document.getElementById("filtroDiaJustificacion").addEventListener("change", renderInasistencias);
+    document.getElementById("filtroTipoJustificacion").addEventListener("change", renderInasistencias);
+
+    // Botones Editar / Guardar / Cancelar en la matriz mensual
+    document.getElementById("btnEditarMatriz").addEventListener("click", () => {
+      editandoMatriz = true;
+      borradorFaltasMatriz = JSON.parse(JSON.stringify(faltasMes));
+      renderInasistencias();
+    });
+
+    document.getElementById("btnGuardarMatriz").addEventListener("click", () => {
+      if (!editandoMatriz || !borradorFaltasMatriz) return;
+      const prevIds = new Set(faltasMes.map((f) => f.id));
+      faltasMes = borradorFaltasMatriz;
+      saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
+      faltasMes.forEach((f) => {
+        if (!prevIds.has(f.id)) {
+          enqueueSync({ type: "falta_mes", ...f });
+        }
+      });
+      editandoMatriz = false;
+      borradorFaltasMatriz = null;
+      renderInasistencias();
+      renderPorcentaje();
+      document.getElementById("avisoEdicionMatriz").textContent = "Cambios guardados.";
+    });
+
+    document.getElementById("btnCancelarMatriz").addEventListener("click", () => {
+      editandoMatriz = false;
+      borradorFaltasMatriz = null;
+      renderInasistencias();
+      document.getElementById("avisoEdicionMatriz").textContent = "Edición cancelada sin guardar.";
+    });
+
+    function actualizarControlesMatrizUI() {
+      const btnEdit = document.getElementById("btnEditarMatriz");
+      const btnSave = document.getElementById("btnGuardarMatriz");
+      const btnCancel = document.getElementById("btnCancelarMatriz");
+      const badge = document.getElementById("estadoEdicionMatriz");
+      const aviso = document.getElementById("avisoEdicionMatriz");
+
+      if (editandoMatriz) {
+        btnEdit.style.display = "none";
+        btnSave.style.display = "inline-flex";
+        btnCancel.style.display = "inline-flex";
+        badge.textContent = "Modo edición activo (toca cuadros y luego pulsa Guardar)";
+        badge.className = "matrix-mode-pill mode-editing";
+        aviso.textContent = "Los cambios en el cuadro se aplican al pulsar Guardar.";
+      } else {
+        btnEdit.style.display = "inline-flex";
+        btnSave.style.display = "none";
+        btnCancel.style.display = "none";
+        badge.textContent = "Modo lectura (protegido)";
+        badge.className = "matrix-mode-pill mode-locked";
+      }
+    }
 
     window.seleccionarDiaDesdeMatriz = function (fecha) {
       document.getElementById("paseDia").value = fecha;
@@ -1216,6 +1366,11 @@
     };
 
     window.toggleFaltaCelda = function (empId, fecha) {
+      if (!editandoMatriz) {
+        document.getElementById("avisoEdicionMatriz").textContent = "Pulsa primero «Editar inasistencias» para modificar el cuadro.";
+        return;
+      }
+
       const emp = personal.find((p) => p.id === empId);
       if (!emp) return;
 
@@ -1223,12 +1378,16 @@
       const horasProg = Number(emp.horasPorDia?.[dayKey]) || 0;
       if (horasProg <= 0) return;
 
-      const idx = faltasMes.findIndex((f) => f.trabajadorId === empId && f.fecha === fecha);
+      if (!Array.isArray(borradorFaltasMatriz)) {
+        borradorFaltasMatriz = JSON.parse(JSON.stringify(faltasMes));
+      }
+
+      const idx = borradorFaltasMatriz.findIndex((f) => f.trabajadorId === empId && f.fecha === fecha);
       if (idx >= 0) {
-        faltasMes.splice(idx, 1);
+        borradorFaltasMatriz.splice(idx, 1);
       } else {
         const mesKey = getMonthKeyFromDate(fecha);
-        const nuevo = {
+        borradorFaltasMatriz.unshift({
           id: "fal_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
           fecha,
           mesKey,
@@ -1241,19 +1400,18 @@
           horasFalta: horasProg,
           tipoFalta: "injustificada",
           motivo: ""
-        };
-        faltasMes.unshift(nuevo);
-        enqueueSync({ type: "falta_mes", ...nuevo });
+        });
       }
 
       document.getElementById("paseDia").value = fecha;
-      saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
       renderInasistencias();
-      renderPorcentaje();
     };
 
     window.actualizarDetalleFalta = function (faltaId, campo, valor) {
       faltasMes = faltasMes.map((f) => (f.id === faltaId ? { ...f, [campo]: valor } : f));
+      if (editandoMatriz && Array.isArray(borradorFaltasMatriz)) {
+        borradorFaltasMatriz = borradorFaltasMatriz.map((f) => (f.id === faltaId ? { ...f, [campo]: valor } : f));
+      }
       saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
       renderInasistencias();
       renderPorcentaje();
@@ -1261,6 +1419,9 @@
 
     window.quitarFaltaPorId = function (faltaId) {
       faltasMes = faltasMes.filter((f) => f.id !== faltaId);
+      if (editandoMatriz && Array.isArray(borradorFaltasMatriz)) {
+        borradorFaltasMatriz = borradorFaltasMatriz.filter((f) => f.id !== faltaId);
+      }
       saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
       renderInasistencias();
       renderPorcentaje();
@@ -1274,7 +1435,30 @@
         .replace(/"/g, "&quot;");
     }
 
+    function actualizarSelectorDiaJustificacion(mesKey, faltasDelMes) {
+      const sel = document.getElementById("filtroDiaJustificacion");
+      const prev = sel.value || "todos";
+      const diasMes = getAllDatesInMonth(mesKey);
+      const conteoPorFecha = new Map();
+      faltasDelMes.forEach((f) => {
+        conteoPorFecha.set(f.fecha, (conteoPorFecha.get(f.fecha) || 0) + 1);
+      });
+
+      const opciones = [`<option value="todos">Todos los días del mes (${faltasDelMes.length})</option>`];
+      diasMes.forEach((d) => {
+        const cant = conteoPorFecha.get(d.fecha) || 0;
+        const etiquetaDia = `${d.fecha} (${DIAS_CORTO[d.dayKey]})${cant > 0 ? ` — ${cant} falta(s)` : ""}`;
+        opciones.push(`<option value="${d.fecha}">${etiquetaDia}</option>`);
+      });
+
+      sel.innerHTML = opciones.join("");
+      const valoresValidos = new Set(["todos", ...diasMes.map((d) => d.fecha)]);
+      sel.value = valoresValidos.has(prev) ? prev : "todos";
+    }
+
     function renderInasistencias() {
+      actualizarControlesMatrizUI();
+
       const mesKey = document.getElementById("paseMes").value || "2026-12";
       const fechaSel = document.getElementById("paseDia").value || `${mesKey}-01`;
       const dayKeySel = getDayKeyFromDate(fechaSel);
@@ -1282,6 +1466,7 @@
 
       const diasMes = getAllDatesInMonth(mesKey);
       const lista = personal.filter((p) => catFiltro === "Todas" || (p.categoria || "Docente") === catFiltro);
+      const fuenteActiva = editandoMatriz && Array.isArray(borradorFaltasMatriz) ? borradorFaltasMatriz : faltasMes;
 
       const matrixTable = document.getElementById("matrizMensualTable");
       if (!lista.length) {
@@ -1301,7 +1486,7 @@
               <th class="matrix-sum-head">H. No<br>Trab.</th>
               <th class="matrix-sum-head">Horas<br>Mes</th>
               <th class="matrix-sum-head">Total H.<br>Trab.</th>
-              <th class="matrix-sum-head">Inasis-<br>tencias</th>
+              <th class="matrix-sum-head">Total Faltas<br>(J / I)</th>
             </tr>
           </thead>
         `;
@@ -1316,8 +1501,9 @@
           tbodyHtml += `<tr class="matrix-cat-row"><td colspan="${diasMes.length + 5}">${cat}s</td></tr>`;
 
           empsCat.forEach((emp) => {
-            const stats = getMonthlyStatsForWorker(emp, mesKey);
+            const stats = getMonthlyStatsForWorker(emp, mesKey, fuenteActiva);
             const faltasSet = new Set(stats.faltasEmpMes.map((f) => f.fecha));
+            const editClass = editandoMatriz ? "editable" : "";
 
             const celdasDias = diasMes.map((d) => {
               const hDia = Number(emp.horasPorDia?.[d.dayKey]) || 0;
@@ -1327,9 +1513,9 @@
                 return `<td class="matrix-cell cell-free ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (Día libre)"></td>`;
               }
               if (faltasSet.has(d.fecha)) {
-                return `<td class="matrix-cell cell-absent ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (Inasistencia - clic para quitar)" onclick="toggleFaltaCelda('${emp.id}', '${d.fecha}')">F</td>`;
+                return `<td class="matrix-cell cell-absent ${editClass} ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (Inasistencia)" onclick="toggleFaltaCelda('${emp.id}', '${d.fecha}')">F</td>`;
               }
-              return `<td class="matrix-cell cell-work ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (${hDia}h - clic para marcar falta)" onclick="toggleFaltaCelda('${emp.id}', '${d.fecha}')"></td>`;
+              return `<td class="matrix-cell cell-work ${editClass} ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (${hDia}h)" onclick="toggleFaltaCelda('${emp.id}', '${d.fecha}')"></td>`;
             }).join("");
 
             tbodyHtml += `
@@ -1339,7 +1525,13 @@
                 <td class="matrix-sum-cell" style="color:var(--warn);">${stats.horasFalta.toFixed(0)}</td>
                 <td class="matrix-sum-cell">${stats.horasDebia.toFixed(0)}</td>
                 <td class="matrix-sum-cell" style="color:var(--accent);">${stats.horasTrabajo.toFixed(0)}</td>
-                <td class="matrix-sum-cell" style="color:${stats.diasFalta > 0 ? "#fca5a5" : "#94a3b8"};">${stats.diasFalta}</td>
+                <td class="matrix-sum-cell">
+                  <div class="faltas-desglose">
+                    <strong style="color:${stats.diasFalta > 0 ? "#fca5a5" : "#94a3b8"};font-size:0.86rem;">${stats.diasFalta}</strong>
+                    <span style="color:#fcd34d;">J: ${stats.justificadas}</span>
+                    <span style="color:#fca5a5;">I: ${stats.injustificadas}</span>
+                  </div>
+                </td>
               </tr>
             `;
           });
@@ -1349,24 +1541,37 @@
         matrixTable.innerHTML = theadHtml + tbodyHtml;
       }
 
-      // 2. Detalle debajo de la matriz para justificar / injustificar cada falta marcada en el mes
-      const detalleBody = document.getElementById("detalleFaltasMesBody");
+      // 2. Justificadas e Injustificadas del Mes (con selector de día)
       const idsFiltrados = new Set(lista.map((p) => p.id));
-      const faltasDelMesFiltradas = faltasMes
+      const faltasDelMesBase = faltasMes
         .filter((f) => (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey && idsFiltrados.has(f.trabajadorId))
         .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-      if (!faltasDelMesFiltradas.length) {
-        detalleBody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay faltas marcadas en ${formatMonthLabel(mesKey)}. Toca un cuadro verde arriba para registrar una inasistencia.</td></tr>`;
+      actualizarSelectorDiaJustificacion(mesKey, faltasDelMesBase);
+
+      const diaJustFiltro = document.getElementById("filtroDiaJustificacion").value;
+      const tipoJustFiltro = document.getElementById("filtroTipoJustificacion").value;
+
+      const faltasJustFiltradas = faltasDelMesBase.filter((f) => {
+        const diaOk = diaJustFiltro === "todos" || f.fecha === diaJustFiltro;
+        const tipoActual = f.tipoFalta === "justificada" ? "justificada" : "injustificada";
+        const tipoOk = tipoJustFiltro === "todos" || tipoActual === tipoJustFiltro;
+        return diaOk && tipoOk;
+      });
+
+      const detalleBody = document.getElementById("detalleFaltasMesBody");
+      if (!faltasJustFiltradas.length) {
+        detalleBody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay inasistencias para el día o filtro seleccionado en ${formatMonthLabel(mesKey)}.</td></tr>`;
       } else {
-        detalleBody.innerHTML = faltasDelMesFiltradas.map((f) => {
+        detalleBody.innerHTML = faltasJustFiltradas.map((f) => {
           const emp = personal.find((p) => p.id === f.trabajadorId);
           const nombre = emp ? emp.nombre : f.trabajadorNombre;
           const cat = emp ? (emp.categoria || "Docente") : (f.categoria || "Docente");
           const h = Number(f.horasFalta ?? f.horasProgramadas) || 0;
+          const dk = f.dayKey || getDayKeyFromDate(f.fecha);
           return `
             <tr>
-              <td><strong>${f.fecha}</strong></td>
+              <td><strong>${f.fecha}</strong> <span style="color:var(--muted);">(${DIAS_CORTO[dk] || ""})</span></td>
               <td>${escapeHtml(nombre)}</td>
               <td>${escapeHtml(cat)}</td>
               <td>${h.toFixed(1)}h</td>
@@ -1397,7 +1602,7 @@
         .map((emp) => {
           const falta = faltasMes.find((f) => f.trabajadorId === emp.id && f.fecha === fechaSel);
           if (!falta) return null;
-          const stats = getMonthlyStatsForWorker(emp, mesKey);
+          const stats = getMonthlyStatsForWorker(emp, mesKey, faltasMes);
           return { emp, falta, stats };
         })
         .filter(Boolean);
@@ -1431,7 +1636,7 @@
         tbodySiVinieron.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay trabajadores asistentes para mostrar el ${fechaSel}.</td></tr>`;
       } else {
         tbodySiVinieron.innerHTML = vinieronEseDia.map((emp) => {
-          const stats = getMonthlyStatsForWorker(emp, mesKey);
+          const stats = getMonthlyStatsForWorker(emp, mesKey, faltasMes);
           const hDia = Number(emp.horasPorDia?.[dayKeySel]) || 0;
           const estadoDia = hDia > 0
             ? `<span class="pill pill-ok">Asistió (${hDia.toFixed(1)}h)</span>`
@@ -1518,7 +1723,7 @@
       listaMeses.forEach((mesKey) => {
         listaEmp.forEach((emp) => {
           const cat = emp.categoria || "Docente";
-          const stats = getMonthlyStatsForWorker(emp, mesKey);
+          const stats = getMonthlyStatsForWorker(emp, mesKey, faltasMes);
 
           filasEmp.push({
             mesKey,
