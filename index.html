@@ -39,7 +39,7 @@
     }
 
     .app {
-      max-width: 1280px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
@@ -249,7 +249,7 @@
     .subcard-title {
       font-size: 0.96rem;
       font-weight: 700;
-      margin-top: 18px;
+      margin-top: 20px;
       margin-bottom: 10px;
       color: var(--text);
     }
@@ -300,18 +300,164 @@
       color: #fca5a5;
     }
 
+    .pill-free {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
     .inline-select {
       padding: 6px 8px;
       font-size: 0.82rem;
       border-radius: 8px;
-      min-width: 120px;
+      min-width: 130px;
     }
 
     .inline-input {
       padding: 6px 8px;
       font-size: 0.82rem;
       border-radius: 8px;
-      min-width: 135px;
+      min-width: 150px;
+    }
+
+    /* Leyenda y Matriz tipo Excel */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0;
+      padding: 10px 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .swatch-work { background: #34d399; }
+    .swatch-free { background: #38bdf8; }
+    .swatch-absent { background: #f87171; }
+    .swatch-selected { outline: 2px solid #facc15; outline-offset: 1px; }
+
+    .matrix-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.8rem;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid #334155;
+      padding: 5px 4px;
+      text-align: center;
+    }
+
+    .matrix-sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #1e293b;
+      text-align: left !important;
+      padding: 6px 10px !important;
+      min-width: 155px;
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .matrix-cat-row td {
+      background: #eab308;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left !important;
+      padding: 6px 10px !important;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+
+    .matrix-day-head {
+      min-width: 30px;
+      background: #273549;
+      color: #e2e8f0;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .matrix-day-head.is-weekend {
+      background: #3b2f4a;
+      color: #e9d5ff;
+    }
+
+    .matrix-day-head.is-selected-day {
+      background: #facc15 !important;
+      color: #0f172a !important;
+    }
+
+    .matrix-cell {
+      min-width: 30px;
+      height: 28px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      user-select: none;
+      transition: transform 0.06s ease;
+    }
+
+    .cell-work {
+      background: #34d399;
+      color: #064e3b;
+      cursor: pointer;
+    }
+
+    .cell-work:hover {
+      background: #10b981;
+    }
+
+    .cell-free {
+      background: #38bdf8;
+      color: #0c4a6e;
+      cursor: default;
+    }
+
+    .cell-absent {
+      background: #f87171;
+      color: #450a0a;
+      cursor: pointer;
+    }
+
+    .cell-absent:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .cell-selected-col {
+      box-shadow: inset 0 0 0 2px #facc15;
+    }
+
+    .matrix-sum-head {
+      background: #1e3a5f;
+      color: #e0f2fe;
+      font-size: 0.7rem;
+      padding: 5px 7px !important;
+      line-height: 1.15;
+    }
+
+    .matrix-sum-cell {
+      background: #162235;
+      font-weight: 700;
+      padding: 5px 7px !important;
     }
   </style>
 </head>
@@ -320,7 +466,7 @@
     <header>
       <div>
         <h1>Control de Asistencia y Horarios</h1>
-        <p>Registro · Inasistencias · Porcentajes y resumen mensual de horas</p>
+        <p>Registrar Personal · Personal Registrado · Inasistencias · Porcentajes</p>
       </div>
       <div class="status-row">
         <span class="badge" id="netBadge">
@@ -333,15 +479,16 @@
     </header>
 
     <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="registro">Registro</button>
+      <button type="button" class="tab-btn active" data-tab="registro">Registrar Personal</button>
+      <button type="button" class="tab-btn" data-tab="registrados">Personal Registrado</button>
       <button type="button" class="tab-btn" data-tab="inasistencias">Inasistencias</button>
       <button type="button" class="tab-btn" data-tab="porcentaje">Porcentaje</button>
     </div>
 
-    <!-- PESTAÑA 1: REGISTRO -->
+    <!-- PESTAÑA 1: REGISTRAR PERSONAL -->
     <section id="tab-registro">
       <div class="card">
-        <h2>Registro de Personal (Docente, Administrativo y Obrero)</h2>
+        <h2 id="formRegistroTitle">Registrar Personal (Docente, Administrativo y Obrero)</h2>
         <p class="hint">
           Registra o edita trabajadores con su categoría, nombre y apellido, cargo, teléfono, correo, fecha de ingreso, fecha de nacimiento y horas por día.
         </p>
@@ -390,7 +537,7 @@
             </div>
           </div>
 
-          <label>Horas que trabaja por día (coloca 0 si no trabaja ese día)</label>
+          <label>Horas que trabaja por día (coloca 0 si es su día libre)</label>
           <div class="days-grid">
             <div class="day-box">
               <label for="h_lun">Lunes</label>
@@ -426,9 +573,19 @@
             <button type="submit" class="btn btn-primary" id="btnGuardarEmp">Guardar Trabajador</button>
             <button type="button" class="btn btn-ghost" id="cancelarEdicionBtn" style="display:none;">Cancelar edición</button>
           </div>
+          <p class="hint" id="registroFeedbackText" style="margin-top:10px; margin-bottom:0; color:var(--accent);"></p>
         </form>
+      </div>
+    </section>
 
-        <h3 class="subcard-title">Personal Registrado</h3>
+    <!-- PESTAÑA 2: PERSONAL REGISTRADO -->
+    <section id="tab-registrados" class="hidden">
+      <div class="card">
+        <h2>Personal Registrado</h2>
+        <p class="hint">
+          Consulta, edita o elimina al personal guardado por categoría y administra tus copias de seguridad.
+        </p>
+
         <div class="grid-2">
           <div class="field" style="margin-bottom:0;">
             <label for="regFiltroCategoria">Filtrar por categoría</label>
@@ -445,7 +602,7 @@
           </div>
         </div>
 
-        <div class="table-wrap" style="margin-top:10px;">
+        <div class="table-wrap" style="margin-top:12px;">
           <table>
             <thead>
               <tr>
@@ -480,21 +637,21 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: INASISTENCIAS -->
+    <!-- PESTAÑA 3: INASISTENCIAS (MATRIZ MENSUAL + JUSTIFICACIÓN + LISTAS DEL DÍA) -->
     <section id="tab-inasistencias" class="hidden">
       <div class="card">
-        <h2>Marcar Inasistencias del Mes</h2>
+        <h2>Control Mensual de Inasistencias</h2>
         <p class="hint">
-          Selecciona el mes y la fecha exacta para marcar quiénes faltaron. Al final aparecen dos listas: quienes no vinieron y quienes sí vinieron, mostrando cuántas horas debían trabajar y cuántas trabajaron al mes.
+          Toca cualquier cuadro verde del calendario mensual para marcar o quitar una falta (<strong>F</strong>). Los cuadros celestes son los días libres de cada trabajador. Abajo puedes especificar si cada falta fue <strong>Justificada</strong> o <strong>Injustificada</strong> y ver las listas del día seleccionado.
         </p>
 
         <div class="grid-3">
           <div class="field" style="margin-bottom:0;">
-            <label for="paseMes">Mes a trabajar</label>
+            <label for="paseMes">Mes a visualizar</label>
             <input type="month" id="paseMes" />
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="paseDia">Día exacto del mes</label>
+            <label for="paseDia">Día exacto para ver listas finales</label>
             <input type="date" id="paseDia" />
           </div>
           <div class="field" style="margin-bottom:0;">
@@ -508,55 +665,65 @@
           </div>
         </div>
 
-        <div class="table-wrap" style="margin-top:14px;">
+        <div class="legend-bar">
+          <span class="legend-item"><span class="swatch swatch-work"></span> Día laborable (Asistió)</span>
+          <span class="legend-item"><span class="swatch swatch-free"></span> Día libre del trabajador</span>
+          <span class="legend-item"><span class="swatch swatch-absent"></span> Inasistencia (F)</span>
+          <span class="legend-item"><span class="swatch swatch-work swatch-selected"></span> Día seleccionado para lista final</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="matrix-table" id="matrizMensualTable"></table>
+        </div>
+
+        <h3 class="subcard-title">Detalle de Inasistencias del Mes (Especificar Justificada o Injustificada)</h3>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                <th>Fecha</th>
                 <th>Trabajador</th>
-                <th>Categoría / Cargo</th>
-                <th>H. Día Elegido</th>
-                <th>¿No vino ese día?</th>
+                <th>Categoría</th>
+                <th>Horas</th>
                 <th>Tipo de Falta</th>
-                <th>Motivo / Nota</th>
-                <th>Acción</th>
+                <th>Motivo / Justificación</th>
+                <th>Quitar</th>
               </tr>
             </thead>
-            <tbody id="paseListaBody"></tbody>
+            <tbody id="detalleFaltasMesBody"></tbody>
           </table>
         </div>
 
-        <h3 class="subcard-title">Lista Final — Quienes No Vinieron (Horas Debía Trabajar y Trabajadas al Mes)</h3>
+        <h3 class="subcard-title" id="tituloNoVinieronDia">Lista Final — Quienes Faltaron el Día Seleccionado</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Trabajador</th>
                 <th>Categoría / Cargo</th>
-                <th>Faltas en el Mes (Días)</th>
-                <th>Última Fecha Marcada</th>
-                <th>Tipo / Motivo</th>
-                <th>Horas que Debía Trabajar (Mes)</th>
-                <th>Horas Trabajadas (Mes)</th>
-                <th>Horas de Falta (Mes)</th>
-                <th>Quitar</th>
+                <th>Horas del Día</th>
+                <th>Tipo de Falta</th>
+                <th>Motivo / Nota</th>
+                <th>H. Debía Trabajar (Mes)</th>
+                <th>H. Trabajadas (Mes)</th>
               </tr>
             </thead>
             <tbody id="paseNoVinieronFinalBody"></tbody>
           </table>
         </div>
 
-        <h3 class="subcard-title">Lista Final — Quienes Sí Vinieron (Horas Debía Trabajar y Trabajadas al Mes)</h3>
+        <h3 class="subcard-title" id="tituloSiVinieronDia">Lista Final — Quienes Sí Vinieron el Día Seleccionado</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Trabajador</th>
                 <th>Categoría / Cargo</th>
-                <th>Estado en el Día Elegido</th>
+                <th>Estado en el Día</th>
                 <th>Días Trabajados (Mes)</th>
                 <th>Días Falta (Mes)</th>
-                <th>Horas que Debía Trabajar (Mes)</th>
-                <th>Horas Trabajadas (Mes)</th>
+                <th>H. Debía Trabajar (Mes)</th>
+                <th>H. Trabajadas (Mes)</th>
               </tr>
             </thead>
             <tbody id="paseSiVinieronFinalBody"></tbody>
@@ -565,7 +732,7 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 3: PORCENTAJE -->
+    <!-- PESTAÑA 4: PORCENTAJE -->
     <section id="tab-porcentaje" class="hidden">
       <div class="card">
         <h2>Porcentaje Mensual de Asistencia e Inasistencia</h2>
@@ -651,14 +818,14 @@
 
     const CATEGORIAS = ["Docente", "Administrativo", "Obrero"];
     const DIAS_SEMANA = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];
-    const NOMBRES_DIAS = {
-      lun: "Lunes",
-      mar: "Martes",
-      mie: "Miércoles",
-      jue: "Jueves",
-      vie: "Viernes",
-      sab: "Sábado",
-      dom: "Domingo"
+    const DIAS_CORTO = {
+      lun: "lun",
+      mar: "mar",
+      mie: "mié",
+      jue: "jue",
+      vie: "vie",
+      sab: "sáb",
+      dom: "dom"
     };
     const NOMBRES_MESES = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -721,7 +888,7 @@
       return `${NOMBRES_MESES[idx] || m} ${y}`;
     }
 
-    function getScheduledDatesInMonth(monthKey, horasPorDia) {
+    function getAllDatesInMonth(monthKey) {
       if (!monthKey || !monthKey.includes("-")) return [];
       const [y, m] = monthKey.split("-").map(Number);
       const daysInMonth = new Date(y, m, 0).getDate();
@@ -731,12 +898,15 @@
         const mm = String(m).padStart(2, "0");
         const fechaStr = `${y}-${mm}-${dd}`;
         const dayKey = getDayKeyFromDate(fechaStr);
-        const horas = Number(horasPorDia?.[dayKey]) || 0;
-        if (horas > 0) {
-          fechas.push({ fecha: fechaStr, dayKey, horas });
-        }
+        fechas.push({ dayNum: d, fecha: fechaStr, dayKey });
       }
       return fechas;
+    }
+
+    function getScheduledDatesInMonth(monthKey, horasPorDia) {
+      return getAllDatesInMonth(monthKey)
+        .map((d) => ({ ...d, horas: Number(horasPorDia?.[d.dayKey]) || 0 }))
+        .filter((d) => d.horas > 0);
     }
 
     function getMonthlyStatsForWorker(emp, mesKey) {
@@ -788,15 +958,16 @@
       return DIAS_SEMANA.reduce((acc, k) => acc + (Number(horasPorDia?.[k]) || 0), 0);
     }
 
-    // Pestañas principales: Registro | Inasistencias | Porcentaje
+    // Pestañas principales: Registrar Personal | Personal Registrado | Inasistencias | Porcentaje
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["registro", "inasistencias", "porcentaje"].forEach((name) => {
+        ["registro", "registrados", "inasistencias", "porcentaje"].forEach((name) => {
           document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tab);
         });
+        if (tab === "registrados") renderListaRegistro();
         if (tab === "inasistencias") renderInasistencias();
         if (tab === "porcentaje") renderPorcentaje();
       });
@@ -805,7 +976,7 @@
     // Copia de seguridad
     document.getElementById("exportBackupBtn").addEventListener("click", () => {
       const backup = {
-        version: "v9",
+        version: "v11",
         exportedAt: new Date().toISOString(),
         personal,
         faltasMes
@@ -881,7 +1052,9 @@
 
       if (!nombre) return;
 
-      if (idEdit) {
+      const fueEdicion = Boolean(idEdit);
+
+      if (fueEdicion) {
         personal = personal.map((p) =>
           p.id === idEdit
             ? { ...p, categoria, nombre, cargo, telefono, correo, fechaIngreso, fechaNacimiento, horasPorDia }
@@ -905,10 +1078,17 @@
       enqueueSync({ type: "personal", categoria, nombre });
       resetPersonalForm();
       renderAll();
+
+      if (fueEdicion) {
+        document.querySelector('[data-tab="registrados"]').click();
+      } else {
+        document.getElementById("registroFeedbackText").textContent = `Trabajador "${nombre}" (${categoria}) guardado correctamente.`;
+      }
     });
 
     function resetPersonalForm() {
       document.getElementById("editTrabajadorId").value = "";
+      document.getElementById("formRegistroTitle").textContent = "Registrar Personal (Docente, Administrativo y Obrero)";
       document.getElementById("empCategoria").value = "Docente";
       document.getElementById("empNombre").value = "";
       document.getElementById("empCargo").value = "";
@@ -919,14 +1099,19 @@
       setHorasFormValues({ lun: 6, mar: 6, mie: 6, jue: 6, vie: 6, sab: 0, dom: 0 });
       document.getElementById("btnGuardarEmp").textContent = "Guardar Trabajador";
       document.getElementById("cancelarEdicionBtn").style.display = "none";
+      document.getElementById("registroFeedbackText").textContent = "";
     }
 
-    document.getElementById("cancelarEdicionBtn").addEventListener("click", resetPersonalForm);
+    document.getElementById("cancelarEdicionBtn").addEventListener("click", () => {
+      resetPersonalForm();
+      document.querySelector('[data-tab="registrados"]').click();
+    });
 
     window.editarTrabajador = function (id) {
       const emp = personal.find((p) => p.id === id);
       if (!emp) return;
       document.getElementById("editTrabajadorId").value = emp.id;
+      document.getElementById("formRegistroTitle").textContent = `Editando Trabajador: ${emp.nombre}`;
       document.getElementById("empCategoria").value = CATEGORIAS.includes(emp.categoria) ? emp.categoria : "Docente";
       document.getElementById("empNombre").value = emp.nombre || "";
       document.getElementById("empCargo").value = emp.cargo || "";
@@ -937,6 +1122,7 @@
       setHorasFormValues(emp.horasPorDia);
       document.getElementById("btnGuardarEmp").textContent = "Actualizar Cambios";
       document.getElementById("cancelarEdicionBtn").style.display = "inline-flex";
+      document.getElementById("registroFeedbackText").textContent = "";
       document.querySelector('[data-tab="registro"]').click();
     };
 
@@ -976,11 +1162,11 @@
         const total = sumWeeklyHours(h);
         return `
           <tr>
-            <td><strong>${p.nombre}</strong></td>
-            <td><span class="pill pill-ok">${p.categoria || "Docente"}</span></td>
-            <td>${p.cargo || "-"}</td>
-            <td>${p.telefono || "-"}</td>
-            <td>${p.correo || "-"}</td>
+            <td><strong>${escapeHtml(p.nombre)}</strong></td>
+            <td><span class="pill pill-ok">${escapeHtml(p.categoria || "Docente")}</span></td>
+            <td>${escapeHtml(p.cargo || "-")}</td>
+            <td>${escapeHtml(p.telefono || "-")}</td>
+            <td>${escapeHtml(p.correo || "-")}</td>
             <td>${p.fechaIngreso || "-"}</td>
             <td>${p.fechaNacimiento || "-"}</td>
             <td>${h.lun ?? 0}h</td>
@@ -1024,65 +1210,69 @@
     });
     document.getElementById("paseCategoriaFiltro").addEventListener("change", renderInasistencias);
 
-    window.marcarNoVinoFila = function (empId) {
+    window.seleccionarDiaDesdeMatriz = function (fecha) {
+      document.getElementById("paseDia").value = fecha;
+      renderInasistencias();
+    };
+
+    window.toggleFaltaCelda = function (empId, fecha) {
       const emp = personal.find((p) => p.id === empId);
       if (!emp) return;
 
-      const fecha = document.getElementById("paseDia").value;
-      if (!fecha) {
-        alert("Selecciona primero el día del mes.");
-        return;
-      }
-
-      const mesKey = getMonthKeyFromDate(fecha);
       const dayKey = getDayKeyFromDate(fecha);
       const horasProg = Number(emp.horasPorDia?.[dayKey]) || 0;
-      const tipoFalta = document.getElementById(`tipo_falta_${empId}`)?.value || "injustificada";
-      const motivo = document.getElementById(`motivo_falta_${empId}`)?.value.trim() || "";
+      if (horasProg <= 0) return;
 
-      const existenteIdx = faltasMes.findIndex((f) => f.trabajadorId === emp.id && f.fecha === fecha);
-      const registro = {
-        id: existenteIdx >= 0 ? faltasMes[existenteIdx].id : "fal_" + Date.now(),
-        fecha,
-        mesKey,
-        dayKey,
-        trabajadorId: emp.id,
-        trabajadorNombre: emp.nombre,
-        categoria: emp.categoria || "Docente",
-        cargo: emp.cargo || "",
-        horasProgramadas: horasProg,
-        horasFalta: horasProg,
-        tipoFalta,
-        motivo
-      };
-
-      if (existenteIdx >= 0) {
-        faltasMes[existenteIdx] = registro;
+      const idx = faltasMes.findIndex((f) => f.trabajadorId === empId && f.fecha === fecha);
+      if (idx >= 0) {
+        faltasMes.splice(idx, 1);
       } else {
-        faltasMes.unshift(registro);
+        const mesKey = getMonthKeyFromDate(fecha);
+        const nuevo = {
+          id: "fal_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          fecha,
+          mesKey,
+          dayKey,
+          trabajadorId: emp.id,
+          trabajadorNombre: emp.nombre,
+          categoria: emp.categoria || "Docente",
+          cargo: emp.cargo || "",
+          horasProgramadas: horasProg,
+          horasFalta: horasProg,
+          tipoFalta: "injustificada",
+          motivo: ""
+        };
+        faltasMes.unshift(nuevo);
+        enqueueSync({ type: "falta_mes", ...nuevo });
       }
 
-      saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
-      enqueueSync({ type: "falta_mes", ...registro });
-      renderInasistencias();
-      renderPorcentaje();
-    };
-
-    window.quitarFaltaPorFecha = function (empId, fecha) {
-      faltasMes = faltasMes.filter((f) => !(f.trabajadorId === empId && f.fecha === fecha));
+      document.getElementById("paseDia").value = fecha;
       saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
       renderInasistencias();
       renderPorcentaje();
     };
 
-    window.quitarTodasFaltasMesTrabajador = function (empId, mesKey) {
-      faltasMes = faltasMes.filter(
-        (f) => !(f.trabajadorId === empId && (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey)
-      );
+    window.actualizarDetalleFalta = function (faltaId, campo, valor) {
+      faltasMes = faltasMes.map((f) => (f.id === faltaId ? { ...f, [campo]: valor } : f));
       saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
       renderInasistencias();
       renderPorcentaje();
     };
+
+    window.quitarFaltaPorId = function (faltaId) {
+      faltasMes = faltasMes.filter((f) => f.id !== faltaId);
+      saveData(STORAGE_KEYS.FALTAS_MES, faltasMes);
+      renderInasistencias();
+      renderPorcentaje();
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function renderInasistencias() {
       const mesKey = document.getElementById("paseMes").value || "2026-12";
@@ -1090,104 +1280,171 @@
       const dayKeySel = getDayKeyFromDate(fechaSel);
       const catFiltro = document.getElementById("paseCategoriaFiltro").value;
 
-      const tbody = document.getElementById("paseListaBody");
+      const diasMes = getAllDatesInMonth(mesKey);
       const lista = personal.filter((p) => catFiltro === "Todas" || (p.categoria || "Docente") === catFiltro);
 
+      const matrixTable = document.getElementById("matrizMensualTable");
       if (!lista.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay trabajadores en esta categoría. Regístralos primero en la pestaña "Registro".</td></tr>`;
+        matrixTable.innerHTML = `<tr><td style="padding:14px;color:var(--muted);">No hay trabajadores registrados en esta categoría. Agrégalos primero en la pestaña "Registrar Personal".</td></tr>`;
       } else {
-        tbody.innerHTML = lista.map((p) => {
-          const hDia = Number(p.horasPorDia?.[dayKeySel]) || 0;
-          const faltaExistente = faltasMes.find((f) => f.trabajadorId === p.id && f.fecha === fechaSel);
-          const checkedAttr = faltaExistente ? "checked" : "";
-          const tipoSel = faltaExistente?.tipoFalta || "injustificada";
-          const motivoVal = faltaExistente?.motivo || "";
+        const headerDias = diasMes.map((d) => {
+          const isWknd = d.dayKey === "sab" || d.dayKey === "dom";
+          const isSel = d.fecha === fechaSel;
+          return `<th class="matrix-day-head ${isWknd ? "is-weekend" : ""} ${isSel ? "is-selected-day" : ""}" style="cursor:pointer;" title="Ver listas del ${d.fecha}" onclick="seleccionarDiaDesdeMatriz('${d.fecha}')">${DIAS_CORTO[d.dayKey]}<br>${d.dayNum}</th>`;
+        }).join("");
 
+        let theadHtml = `
+          <thead>
+            <tr>
+              <th class="matrix-sticky-col" style="background:#273549;color:#f8fafc;">Personal (${formatMonthLabel(mesKey)})</th>
+              ${headerDias}
+              <th class="matrix-sum-head">H. No<br>Trab.</th>
+              <th class="matrix-sum-head">Horas<br>Mes</th>
+              <th class="matrix-sum-head">Total H.<br>Trab.</th>
+              <th class="matrix-sum-head">Inasis-<br>tencias</th>
+            </tr>
+          </thead>
+        `;
+
+        const categoriasMostrar = catFiltro === "Todas" ? CATEGORIAS : [catFiltro];
+        let tbodyHtml = "<tbody>";
+
+        categoriasMostrar.forEach((cat) => {
+          const empsCat = lista.filter((p) => (p.categoria || "Docente") === cat);
+          if (!empsCat.length) return;
+
+          tbodyHtml += `<tr class="matrix-cat-row"><td colspan="${diasMes.length + 5}">${cat}s</td></tr>`;
+
+          empsCat.forEach((emp) => {
+            const stats = getMonthlyStatsForWorker(emp, mesKey);
+            const faltasSet = new Set(stats.faltasEmpMes.map((f) => f.fecha));
+
+            const celdasDias = diasMes.map((d) => {
+              const hDia = Number(emp.horasPorDia?.[d.dayKey]) || 0;
+              const isSelCol = d.fecha === fechaSel ? "cell-selected-col" : "";
+
+              if (hDia <= 0) {
+                return `<td class="matrix-cell cell-free ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (Día libre)"></td>`;
+              }
+              if (faltasSet.has(d.fecha)) {
+                return `<td class="matrix-cell cell-absent ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (Inasistencia - clic para quitar)" onclick="toggleFaltaCelda('${emp.id}', '${d.fecha}')">F</td>`;
+              }
+              return `<td class="matrix-cell cell-work ${isSelCol}" title="${escapeHtml(emp.nombre)} · ${d.fecha} (${hDia}h - clic para marcar falta)" onclick="toggleFaltaCelda('${emp.id}', '${d.fecha}')"></td>`;
+            }).join("");
+
+            tbodyHtml += `
+              <tr>
+                <td class="matrix-sticky-col" title="${escapeHtml(emp.nombre)}"><strong>${escapeHtml(emp.nombre)}</strong></td>
+                ${celdasDias}
+                <td class="matrix-sum-cell" style="color:var(--warn);">${stats.horasFalta.toFixed(0)}</td>
+                <td class="matrix-sum-cell">${stats.horasDebia.toFixed(0)}</td>
+                <td class="matrix-sum-cell" style="color:var(--accent);">${stats.horasTrabajo.toFixed(0)}</td>
+                <td class="matrix-sum-cell" style="color:${stats.diasFalta > 0 ? "#fca5a5" : "#94a3b8"};">${stats.diasFalta}</td>
+              </tr>
+            `;
+          });
+        });
+
+        tbodyHtml += "</tbody>";
+        matrixTable.innerHTML = theadHtml + tbodyHtml;
+      }
+
+      // 2. Detalle debajo de la matriz para justificar / injustificar cada falta marcada en el mes
+      const detalleBody = document.getElementById("detalleFaltasMesBody");
+      const idsFiltrados = new Set(lista.map((p) => p.id));
+      const faltasDelMesFiltradas = faltasMes
+        .filter((f) => (f.mesKey || getMonthKeyFromDate(f.fecha)) === mesKey && idsFiltrados.has(f.trabajadorId))
+        .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+      if (!faltasDelMesFiltradas.length) {
+        detalleBody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay faltas marcadas en ${formatMonthLabel(mesKey)}. Toca un cuadro verde arriba para registrar una inasistencia.</td></tr>`;
+      } else {
+        detalleBody.innerHTML = faltasDelMesFiltradas.map((f) => {
+          const emp = personal.find((p) => p.id === f.trabajadorId);
+          const nombre = emp ? emp.nombre : f.trabajadorNombre;
+          const cat = emp ? (emp.categoria || "Docente") : (f.categoria || "Docente");
+          const h = Number(f.horasFalta ?? f.horasProgramadas) || 0;
           return `
             <tr>
-              <td><strong>${p.nombre}</strong></td>
-              <td>${p.categoria || "Docente"}${p.cargo ? ` · ${p.cargo}` : ""}</td>
-              <td><strong>${hDia.toFixed(1)}h</strong> (${NOMBRES_DIAS[dayKeySel]})</td>
+              <td><strong>${f.fecha}</strong></td>
+              <td>${escapeHtml(nombre)}</td>
+              <td>${escapeHtml(cat)}</td>
+              <td>${h.toFixed(1)}h</td>
               <td>
-                <input type="checkbox" style="width:18px;height:18px;cursor:pointer;" ${checkedAttr}
-                  onchange="this.checked ? marcarNoVinoFila('${p.id}') : quitarFaltaPorFecha('${p.id}', '${fechaSel}')" />
-              </td>
-              <td>
-                <select id="tipo_falta_${p.id}" class="inline-select">
-                  <option value="injustificada" ${tipoSel === "injustificada" ? "selected" : ""}>Injustificada</option>
-                  <option value="justificada" ${tipoSel === "justificada" ? "selected" : ""}>Justificada</option>
+                <select class="inline-select" onchange="actualizarDetalleFalta('${f.id}', 'tipoFalta', this.value)">
+                  <option value="injustificada" ${f.tipoFalta === "injustificada" ? "selected" : ""}>Injustificada</option>
+                  <option value="justificada" ${f.tipoFalta === "justificada" ? "selected" : ""}>Justificada</option>
                 </select>
               </td>
               <td>
-                <input type="text" id="motivo_falta_${p.id}" class="inline-input" value="${motivoVal}" placeholder="Motivo (opcional)" />
+                <input type="text" class="inline-input" value="${escapeHtml(f.motivo || "")}" placeholder="Escribe el motivo..."
+                  onchange="actualizarDetalleFalta('${f.id}', 'motivo', this.value)" />
               </td>
               <td>
-                <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.8rem;" onclick="marcarNoVinoFila('${p.id}')">Guardar Falta</button>
+                <button type="button" class="btn btn-danger" onclick="quitarFaltaPorId('${f.id}')">Quitar</button>
               </td>
             </tr>
           `;
         }).join("");
       }
 
-      // Lista final 1: Quienes NO vinieron en el mes
+      // 3. Listas finales del día exacto seleccionado
+      document.getElementById("tituloNoVinieronDia").textContent = `Lista Final — Quienes Faltaron el ${fechaSel}`;
+      document.getElementById("tituloSiVinieronDia").textContent = `Lista Final — Quienes Sí Vinieron el ${fechaSel}`;
+
       const tbodyNoVinieron = document.getElementById("paseNoVinieronFinalBody");
-      const noVinieronMes = lista
+      const faltaronEseDia = lista
         .map((emp) => {
+          const falta = faltasMes.find((f) => f.trabajadorId === emp.id && f.fecha === fechaSel);
+          if (!falta) return null;
           const stats = getMonthlyStatsForWorker(emp, mesKey);
-          if (stats.diasFalta <= 0) return null;
-          const ordenadas = [...stats.faltasEmpMes].sort((a, b) => b.fecha.localeCompare(a.fecha));
-          const ultima = ordenadas[0];
-          const detalleFalta = ultima
-            ? `${ultima.tipoFalta === "justificada" ? "Justificada" : "Injustificada"}${ultima.motivo ? ` · ${ultima.motivo}` : ""}`
-            : "-";
-          return { emp, stats, ultimaFecha: ultima?.fecha || "-", detalleFalta };
+          return { emp, falta, stats };
         })
         .filter(Boolean);
 
-      if (!noVinieronMes.length) {
-        tbodyNoVinieron.innerHTML = `<tr><td colspan="9" style="color:var(--muted);">No hay inasistencias registradas en ${formatMonthLabel(mesKey)} para esta categoría.</td></tr>`;
+      if (!faltaronEseDia.length) {
+        tbodyNoVinieron.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Nadie faltó el ${fechaSel} en esta categoría.</td></tr>`;
       } else {
-        tbodyNoVinieron.innerHTML = noVinieronMes.map(({ emp, stats, ultimaFecha, detalleFalta }) => `
-          <tr>
-            <td><strong>${emp.nombre}</strong></td>
-            <td>${emp.categoria || "Docente"}${emp.cargo ? ` · ${emp.cargo}` : ""}</td>
-            <td><span class="pill pill-bad">${stats.diasFalta}</span></td>
-            <td>${ultimaFecha}</td>
-            <td>${detalleFalta}</td>
-            <td><strong>${stats.horasDebia.toFixed(1)}h</strong></td>
-            <td style="color:var(--accent);"><strong>${stats.horasTrabajo.toFixed(1)}h</strong></td>
-            <td style="color:var(--warn);"><strong>${stats.horasFalta.toFixed(1)}h</strong></td>
-            <td>
-              <button type="button" class="btn btn-danger" onclick="quitarTodasFaltasMesTrabajador('${emp.id}', '${mesKey}')">Quitar faltas mes</button>
-            </td>
-          </tr>
-        `).join("");
+        tbodyNoVinieron.innerHTML = faltaronEseDia.map(({ emp, falta, stats }) => {
+          const hDia = Number(falta.horasFalta ?? falta.horasProgramadas) || 0;
+          const esJust = falta.tipoFalta === "justificada";
+          return `
+            <tr>
+              <td><strong>${escapeHtml(emp.nombre)}</strong></td>
+              <td>${escapeHtml(emp.categoria || "Docente")}${emp.cargo ? ` · ${escapeHtml(emp.cargo)}` : ""}</td>
+              <td><strong>${hDia.toFixed(1)}h</strong></td>
+              <td><span class="pill ${esJust ? "pill-warn" : "pill-bad"}">${esJust ? "Justificada" : "Injustificada"}</span></td>
+              <td>${escapeHtml(falta.motivo || "-")}</td>
+              <td>${stats.horasDebia.toFixed(1)}h</td>
+              <td style="color:var(--accent);"><strong>${stats.horasTrabajo.toFixed(1)}h</strong></td>
+            </tr>
+          `;
+        }).join("");
       }
 
-      // Lista final 2: Quienes SÍ vinieron (horas que debían trabajar y trabajadas al mes)
       const tbodySiVinieron = document.getElementById("paseSiVinieronFinalBody");
-      if (!lista.length) {
-        tbodySiVinieron.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay trabajadores registrados para mostrar en ${formatMonthLabel(mesKey)}.</td></tr>`;
+      const vinieronEseDia = lista.filter(
+        (emp) => !faltasMes.some((f) => f.trabajadorId === emp.id && f.fecha === fechaSel)
+      );
+
+      if (!vinieronEseDia.length) {
+        tbodySiVinieron.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No hay trabajadores asistentes para mostrar el ${fechaSel}.</td></tr>`;
       } else {
-        tbodySiVinieron.innerHTML = lista.map((emp) => {
+        tbodySiVinieron.innerHTML = vinieronEseDia.map((emp) => {
           const stats = getMonthlyStatsForWorker(emp, mesKey);
           const hDia = Number(emp.horasPorDia?.[dayKeySel]) || 0;
-          const faltoHoy = faltasMes.some((f) => f.trabajadorId === emp.id && f.fecha === fechaSel);
-          let estadoDia = `<span class="pill pill-ok">Asistió (${hDia.toFixed(1)}h)</span>`;
-          if (faltoHoy) {
-            estadoDia = `<span class="pill pill-bad">No vino el ${fechaSel}</span>`;
-          } else if (hDia <= 0) {
-            estadoDia = `<span class="pill pill-warn">Sin turno ese día</span>`;
-          }
+          const estadoDia = hDia > 0
+            ? `<span class="pill pill-ok">Asistió (${hDia.toFixed(1)}h)</span>`
+            : `<span class="pill pill-free">Día libre</span>`;
 
           return `
             <tr>
-              <td><strong>${emp.nombre}</strong></td>
-              <td>${emp.categoria || "Docente"}${emp.cargo ? ` · ${emp.cargo}` : ""}</td>
+              <td><strong>${escapeHtml(emp.nombre)}</strong></td>
+              <td>${escapeHtml(emp.categoria || "Docente")}${emp.cargo ? ` · ${escapeHtml(emp.cargo)}` : ""}</td>
               <td>${estadoDia}</td>
               <td>${stats.diasTrabajados}</td>
               <td>${stats.diasFalta}</td>
-              <td><strong>${stats.horasDebia.toFixed(1)}h</strong></td>
+              <td>${stats.horasDebia.toFixed(1)}h</td>
               <td style="color:var(--accent);"><strong>${stats.horasTrabajo.toFixed(1)}h</strong></td>
             </tr>
           `;
@@ -1220,7 +1477,7 @@
       catSel.value = ["todos", ...CATEGORIAS].includes(catPrev) ? catPrev : "todos";
 
       empSel.innerHTML = `<option value="todos">Todos los trabajadores</option>` +
-        personal.map((p) => `<option value="${p.id}">${p.nombre} (${p.categoria || "Docente"})</option>`).join("");
+        personal.map((p) => `<option value="${p.id}">${escapeHtml(p.nombre)} (${escapeHtml(p.categoria || "Docente")})</option>`).join("");
       empSel.value = personal.some((p) => p.id === empPrev) ? empPrev : "todos";
     }
 
@@ -1312,7 +1569,7 @@
           return `
             <tr>
               <td><strong>${formatMonthLabel(c.mesKey)}</strong></td>
-              <td><strong>${c.categoria}</strong></td>
+              <td><strong>${escapeHtml(c.categoria)}</strong></td>
               <td style="color:var(--accent);">${c.horasTrabajo.toFixed(1)}h</td>
               <td>${c.horasDebia.toFixed(1)}h</td>
               <td style="color:var(--warn);">${c.horasFalta.toFixed(1)}h</td>
@@ -1333,8 +1590,8 @@
         return `
           <tr>
             <td><strong>${formatMonthLabel(f.mesKey)}</strong></td>
-            <td><strong>${f.trabajadorNombre}</strong></td>
-            <td>${f.categoria}</td>
+            <td><strong>${escapeHtml(f.trabajadorNombre)}</strong></td>
+            <td>${escapeHtml(f.categoria)}</td>
             <td style="color:var(--accent);"><strong>${f.horasTrabajo.toFixed(1)}h</strong></td>
             <td>${f.horasDebia.toFixed(1)}h</td>
             <td style="color:var(--warn);">${f.horasFalta.toFixed(1)}h</td>
